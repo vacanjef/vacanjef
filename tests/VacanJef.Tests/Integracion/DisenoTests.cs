@@ -15,7 +15,8 @@ public class DisenoTests(FabricaVacanJef fabrica) : IClassFixture<FabricaVacanJe
 
         Assert.Contains("mo funciona?", html);
         Assert.Contains("/img/favicon.svg", html);
-        Assert.Contains("/img/logo-vacanjef.svg", html);
+        Assert.Contains("/img/marca/logo-club-canino.webp", html);
+        Assert.Contains("carruselPortada", html);
         Assert.Contains("Crear cuenta", html);
     }
 
