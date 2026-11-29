@@ -4,6 +4,9 @@
     var menu = MenuNavegacion.Para(User);
     var rutaActual = Context.Request.Path.Value;
     var ambiente = IndicadorAmbiente.Etiqueta(Entorno);
+    // TT-014: clase del módulo para la foto de fondo de cada página (vacanjef.css)
+    var modulo = ViewContext.RouteData.Values["controller"]?.ToString()?.ToLowerInvariant() ?? "home";
+    var claseCuerpo = $"vj-modulo-{modulo} " + (User.Identity?.IsAuthenticated == true ? "vj-sesion" : "vj-visitante");
 }
 <!DOCTYPE html>
 <html lang="es">
@@ -18,7 +21,7 @@
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/VacanJef.Web.styles.css" asp-append-version="true" />
 </head>
-<body class="d-flex flex-column min-vh-100">
+<body class="d-flex flex-column min-vh-100 @claseCuerpo">
     <a class="vj-saltar visually-hidden-focusable" href="#contenido">Saltar al contenido</a>
 
     <header>

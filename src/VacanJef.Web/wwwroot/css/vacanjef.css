@@ -863,3 +863,224 @@ html.vj-animar .vj-revelar.vj-visible { opacity: 1; transform: none; }
   .vj-galeria-panel:hover img, .vj-tarjeta-media:hover .vj-tarjeta-media-foto img { transform: none; }
   .vj-tarjeta-media:hover { transform: none; }
 }
+
+/* =========================================================================
+   TT-014: fotos traslúcidas por módulo, visor de cámara y carrusel del día
+   La clase vj-modulo-<controlador> la pone _Layout.cshtml en el <body>.
+   ========================================================================= */
+
+/* Ajustes de tono: etiquetas en minúscula inicial, sin mayúsculas sostenidas */
+.vj-sobretitulo { font-size: 1rem; font-weight: 600; letter-spacing: 0; text-transform: none; }
+.table > thead th { font-size: .85rem; letter-spacing: 0; text-transform: none; }
+.vj-chip-vivo { font-size: .8rem; letter-spacing: 0; text-transform: none; }
+.vj-indicador-valor, .vj-reloj { font-variant-numeric: tabular-nums; }
+.vj-reloj { margin-left: .2rem; font-weight: 600; color: var(--vj-texto-suave); }
+.btn:active { transform: scale(.97); }
+
+/* Foto de cada módulo (imágenes ilustrativas en img/portada) */
+body { --vj-foto-modulo: url("/img/portada/espacio-social.webp"); }
+.vj-modulo-mascotas { --vj-foto-modulo: url("/img/portada/perro-golden.webp"); }
+.vj-modulo-reservas,
+.vj-modulo-gestionreservas { --vj-foto-modulo: url("/img/portada/espacio-descanso.webp"); }
+.vj-modulo-estadias { --vj-foto-modulo: url("/img/portada/espacio-salon.webp"); }
+.vj-modulo-observaciones,
+.vj-modulo-historial { --vj-foto-modulo: url("/img/portada/espacio-juegos.webp"); }
+.vj-modulo-monitoreo,
+.vj-modulo-camaras { --vj-foto-modulo: url("/img/portada/camara-app.webp"); }
+.vj-modulo-notificaciones { --vj-foto-modulo: url("/img/portada/perro-husky.webp"); }
+.vj-modulo-usuarios,
+.vj-modulo-auditoria,
+.vj-modulo-datospersonales { --vj-foto-modulo: url("/img/portada/espacio-agilidad.webp"); }
+.vj-modulo-cuenta,
+.vj-modulo-contrasena { --vj-foto-modulo: url("/img/portada/perro-pastor.webp"); }
+
+/* Franja superior traslúcida en todas las páginas (menos la portada pública) */
+main#contenido { position: relative; isolation: isolate; }
+main#contenido::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: -1;
+  height: 19rem;
+  background-image: linear-gradient(180deg, rgba(247, 250, 251, .58) 0%, var(--vj-fondo) 100%), var(--vj-foto-modulo);
+  background-position: center 30%;
+  background-size: cover;
+  filter: saturate(1.15);
+}
+.vj-visitante.vj-modulo-home main#contenido::before { content: none; }
+
+/* Cuenta y contraseña: foto completa detrás y formulario de vidrio */
+.vj-modulo-cuenta main#contenido::before,
+.vj-modulo-contrasena main#contenido::before {
+  height: auto;
+  bottom: 0;
+  background-image: linear-gradient(135deg, rgba(6, 65, 74, .62), rgba(11, 110, 127, .28)), var(--vj-foto-modulo);
+  filter: none;
+}
+main#contenido .row.justify-content-center > [class*="col-"] {
+  padding: 2rem 1.75rem;
+  background-color: rgba(255, 255, 255, .8);
+  backdrop-filter: blur(16px) saturate(1.2);
+  border: 1px solid rgba(255, 255, 255, .7);
+  border-radius: 1.5rem;
+  box-shadow: 0 20px 50px rgba(6, 70, 81, .18);
+}
+
+/* Visor de cámara: esquinas que "enfocan" el título de cada página al cargar */
+main#contenido h1:not(#titulo-portada) {
+  position: relative;
+  display: inline-block;
+  margin-left: -.75rem;
+  padding: .3rem .75rem;
+}
+main#contenido h1:not(#titulo-portada)::before,
+.vj-visor::after {
+  --vj-esquina: var(--vj-acento);
+  --vj-largo: .9rem;
+  --vj-grosor: 2px;
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--vj-esquina), var(--vj-esquina)) left top / var(--vj-largo) var(--vj-grosor),
+    linear-gradient(var(--vj-esquina), var(--vj-esquina)) left top / var(--vj-grosor) var(--vj-largo),
+    linear-gradient(var(--vj-esquina), var(--vj-esquina)) right top / var(--vj-largo) var(--vj-grosor),
+    linear-gradient(var(--vj-esquina), var(--vj-esquina)) right top / var(--vj-grosor) var(--vj-largo),
+    linear-gradient(var(--vj-esquina), var(--vj-esquina)) left bottom / var(--vj-largo) var(--vj-grosor),
+    linear-gradient(var(--vj-esquina), var(--vj-esquina)) left bottom / var(--vj-grosor) var(--vj-largo),
+    linear-gradient(var(--vj-esquina), var(--vj-esquina)) right bottom / var(--vj-largo) var(--vj-grosor),
+    linear-gradient(var(--vj-esquina), var(--vj-esquina)) right bottom / var(--vj-grosor) var(--vj-largo);
+  background-repeat: no-repeat;
+  animation: vj-enfocar .8s cubic-bezier(.2, .8, .2, 1) both;
+}
+@keyframes vj-enfocar {
+  from { opacity: 0; transform: scale(1.12); }
+  to { opacity: 1; transform: scale(1); }
+}
+.vj-visor::after { z-index: 4; inset: -1rem; --vj-esquina: var(--vj-primario); --vj-largo: 1.75rem; --vj-grosor: 3px; }
+.vj-dia-fotos.vj-visor::after { inset: 1rem; --vj-esquina: #FFFFFF; --vj-largo: 1.5rem; }
+
+/* Portada: foto traslúcida de fondo detrás del hero */
+.vj-fondo-foto { isolation: isolate; }
+.vj-fondo-foto::after {
+  content: "";
+  position: absolute;
+  top: -1.5rem;
+  bottom: 0;
+  left: calc(50% - 50vw);
+  right: calc(50% - 50vw);
+  z-index: -1;
+  background-image: linear-gradient(180deg, transparent 75%, var(--vj-fondo) 100%),
+                    linear-gradient(90deg, rgba(247, 250, 251, .95) 0%, rgba(247, 250, 251, .9) 45%, rgba(247, 250, 251, .72) 100%),
+                    url("/img/portada/espacio-social.webp");
+  background-position: center;
+  background-size: cover;
+}
+
+/* Carrusel "Un día en VacanJef": las etapas del día son los indicadores */
+.vj-dia-fotos {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  border-radius: 1.5rem;
+  box-shadow: var(--vj-sombra-elevada);
+}
+.vj-dia-fotos .carousel-item,
+.vj-dia-fotos .carousel-item img { height: 100%; }
+.vj-dia-fotos .carousel-item img { object-fit: cover; }
+.carousel-indicators.vj-dia-pasos {
+  position: static;
+  flex-direction: column;
+  gap: .4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: paso;
+}
+.vj-dia-pasos li { counter-increment: paso; }
+.vj-dia-pasos [data-bs-target] {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  padding: .8rem 1rem .8rem 3.25rem;
+  text-align: left;
+  text-indent: 0;
+  background-color: transparent;
+  border: 0;
+  border-left: 3px solid var(--vj-borde);
+  border-radius: 0 .9rem .9rem 0;
+  color: var(--vj-texto-suave);
+  opacity: 1;
+  transition: background-color .3s ease, border-color .3s ease, box-shadow .3s ease;
+}
+.vj-dia-pasos [data-bs-target]::before {
+  content: counter(paso);
+  position: absolute;
+  top: .8rem;
+  left: .85rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  background-color: var(--vj-primario-claro);
+  color: var(--vj-primario);
+  font-size: .85rem;
+  font-weight: 800;
+  transition: background-color .3s ease, color .3s ease;
+}
+.vj-dia-pasos strong { color: var(--vj-texto); font-size: 1rem; }
+.vj-dia-pasos span { font-size: .875rem; line-height: 1.4; }
+.vj-dia-pasos [data-bs-target]:hover { background-color: rgba(230, 243, 245, .6); }
+.vj-dia-pasos .active {
+  background-color: var(--vj-superficie);
+  border-left-color: var(--vj-acento);
+  box-shadow: var(--vj-sombra);
+}
+.vj-dia-pasos .active::before { background-color: var(--vj-acento); color: #3B2506; }
+.vj-dia-pasos [data-bs-target]:focus-visible { outline: 3px solid var(--vj-primario); outline-offset: 2px; }
+
+/* Banda con foto fija (efecto de profundidad al desplazarse) */
+.vj-foto-fija {
+  position: relative;
+  isolation: isolate;
+  padding: 6rem 1rem;
+  color: #FFFFFF;
+}
+.vj-foto-fija::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(50% - 50vw);
+  right: calc(50% - 50vw);
+  z-index: -1;
+  background-image: linear-gradient(120deg, rgba(6, 65, 74, .9), rgba(11, 110, 127, .6)), url("/img/portada/espacio-patio.webp");
+  background-attachment: fixed;
+  background-position: center;
+  background-size: cover;
+}
+.vj-foto-fija-contenido { max-width: 40rem; margin: 0 auto; }
+.vj-foto-fija h2 { color: #FFFFFF; }
+.vj-foto-fija .lead { color: rgba(255, 255, 255, .9); }
+
+@media (hover: none), (max-width: 991.98px) {
+  .vj-foto-fija::before { background-attachment: scroll; }
+}
+@media (max-width: 575.98px) {
+  main#contenido .row.justify-content-center > [class*="col-"] { padding: 1.5rem 1.25rem; border-radius: 1.25rem; }
+  .vj-visor::after { inset: -.6rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  main#contenido h1:not(#titulo-portada)::before, .vj-visor::after { animation: none; }
+  .vj-foto-fija::before { background-attachment: scroll; }
+  .btn:active { transform: none; }
+}

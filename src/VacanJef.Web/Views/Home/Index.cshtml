@@ -5,10 +5,10 @@
 @* Portada pública (visitantes). Con sesión, HomeController muestra el panel de cada rol (Inicio.cshtml).
    Las fotos son ilustrativas: reemplácelas por fotos propias de la guardería en wwwroot/img/portada. *@
 
-<section class="vj-hero" aria-labelledby="titulo-portada">
+<section class="vj-hero vj-fondo-foto" aria-labelledby="titulo-portada">
     <div class="row align-items-center g-5">
         <div class="col-lg-6 text-center text-lg-start">
-            <p class="vj-etiqueta mb-3"><span class="vj-punto-vivo" aria-hidden="true"></span>Club canino con monitoreo en vivo</p>
+            <p class="vj-etiqueta mb-3"><span class="vj-punto-vivo" aria-hidden="true"></span>Club canino con cámaras en vivo</p>
             <h1 id="titulo-portada" class="display-4 vj-titulo-pagina mb-3">Su perro en buenas manos, <span class="vj-resaltado">y a la vista</span></h1>
             <p class="vj-lema mb-2">Donde cada huella importa</p>
             <p class="lead vj-texto-suave mb-4">
@@ -26,8 +26,8 @@
         </div>
 
         <div class="col-lg-6">
-            <div class="vj-hero-marco">
-                <div id="carruselPortada" class="carousel slide carousel-fade vj-carrusel" data-bs-ride="carousel" data-bs-interval="5000" aria-label="Fotos de perros en VacanJef">
+            <div class="vj-hero-marco vj-visor">
+                <div id="carruselPortada" class="carousel slide carousel-fade vj-carrusel" data-bs-ride="carousel" data-bs-interval="5000" data-vj-carrusel aria-label="Fotos de perros en VacanJef">
                     <div class="carousel-indicators">
                         <button type="button" data-bs-target="#carruselPortada" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Foto 1"></button>
                         <button type="button" data-bs-target="#carruselPortada" data-bs-slide-to="1" aria-label="Foto 2"></button>
@@ -54,7 +54,7 @@
                     </button>
                 </div>
 
-                <span class="vj-chip vj-chip-vivo" aria-hidden="true"><span class="vj-punto-vivo"></span>En vivo</span>
+                <span class="vj-chip vj-chip-vivo" aria-hidden="true"><span class="vj-punto-vivo"></span>En vivo <time class="vj-reloj" data-vj-reloj hidden></time></span>
                 <div class="vj-chip vj-chip-aviso" aria-hidden="true">
                     <strong>Nueva observación</strong>
                     <span>Comió bien y jugó en el patio</span>
@@ -66,12 +66,12 @@
 </section>
 
 <section class="vj-banda vj-banda-crema" aria-labelledby="titulo-espacios">
-    <div class="text-center mb-4 vj-revelar">
+    <div class="text-center mb-4">
         <p class="vj-sobretitulo mb-1">Nuestros espacios</p>
-        <h2 id="titulo-espacios" class="display-6 vj-titulo-pagina mb-2">Espacios pensados para <span class="vj-calido">su felicidad</span></h2>
+        <h2 id="titulo-espacios" class="display-6 vj-titulo-pagina mb-2">Espacios pensados para su felicidad</h2>
         <p class="vj-texto-suave mb-0">Pase el mouse o toque cada espacio para conocerlo.</p>
     </div>
-    <ul class="vj-galeria list-unstyled mb-2 vj-revelar">
+    <ul class="vj-galeria list-unstyled mb-2">
         <li class="vj-galeria-panel" tabindex="0">
             <img src="~/img/portada/espacio-juegos.webp" alt="" width="680" height="742" loading="lazy" />
             <div class="vj-galeria-texto"><h3>Zona de juegos</h3><p>Túneles, rampas y circuitos para gastar energía jugando.</p></div>
@@ -104,13 +104,52 @@
     <p class="text-center small vj-texto-suave mb-0">Imágenes ilustrativas.</p>
 </section>
 
-<section class="vj-banda" aria-labelledby="titulo-monitoreo">
-    <div class="text-center mb-4 vj-revelar">
+<section class="vj-banda" aria-labelledby="titulo-dia">
+    <div class="text-center mb-4">
+        <p class="vj-sobretitulo mb-1">Así es una estadía</p>
+        <h2 id="titulo-dia" class="display-6 vj-titulo-pagina mb-0">Un día en VacanJef</h2>
+    </div>
+    <div id="carruselDia" class="carousel slide carousel-fade vj-dia" data-bs-ride="carousel" data-bs-interval="6000" data-vj-carrusel aria-label="Momentos de un día en la guardería">
+        <div class="row g-4 align-items-center">
+            <div class="col-lg-7">
+                <div class="carousel-inner vj-dia-fotos vj-visor">
+                    <div class="carousel-item active">
+                        <img src="~/img/portada/espacio-salon.webp" class="d-block w-100" alt="Salón amplio con perros jugando por grupos" width="900" height="346" loading="lazy" />
+                    </div>
+                    <div class="carousel-item">
+                        <img src="~/img/portada/espacio-agilidad.webp" class="d-block w-100" alt="Perros jugando en el salón de agilidad" width="1000" height="666" loading="lazy" />
+                    </div>
+                    <div class="carousel-item">
+                        <img src="~/img/portada/espacio-descanso.webp" class="d-block w-100" alt="Perros descansando en camas y tapetes" width="764" height="410" loading="lazy" />
+                    </div>
+                    <div class="carousel-item">
+                        <img src="~/img/portada/perro-golden.webp" class="d-block w-100" alt="Cachorro golden sentado en el patio" width="567" height="709" loading="lazy" />
+                    </div>
+                    <div class="carousel-item">
+                        <img src="~/img/portada/perro-pastor.webp" class="d-block w-100" alt="Perro pastor feliz al aire libre" width="601" height="751" loading="lazy" />
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-5">
+                <ol class="carousel-indicators vj-dia-pasos">
+                    <li><button type="button" data-bs-target="#carruselDia" data-bs-slide-to="0" class="active" aria-current="true"><strong>Llegada</strong><span>El cuidador confirma el ingreso y revisa su historial de salud.</span></button></li>
+                    <li><button type="button" data-bs-target="#carruselDia" data-bs-slide-to="1"><strong>Juego en grupo</strong><span>Comparte con perros de su tamaño y energía.</span></button></li>
+                    <li><button type="button" data-bs-target="#carruselDia" data-bs-slide-to="2"><strong>Comida y siesta</strong><span>Come y descansa según los cuidados y medicamentos que usted registró.</span></button></li>
+                    <li><button type="button" data-bs-target="#carruselDia" data-bs-slide-to="3"><strong>Observaciones del día</strong><span>Usted recibe un aviso cuando el cuidador registra cómo estuvo.</span></button></li>
+                    <li><button type="button" data-bs-target="#carruselDia" data-bs-slide-to="4"><strong>Salida</strong><span>Se confirma la salida y el historial queda guardado.</span></button></li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="vj-banda vj-banda-crema" aria-labelledby="titulo-monitoreo">
+    <div class="text-center mb-4">
         <p class="vj-sobretitulo mb-1">Tecnología y seguridad</p>
-        <h2 id="titulo-monitoreo" class="display-6 vj-titulo-pagina mb-0">Monitoreo en <span class="vj-calido">tiempo real</span></h2>
+        <h2 id="titulo-monitoreo" class="display-6 vj-titulo-pagina mb-0">Monitoreo en tiempo real</h2>
     </div>
     <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
-        <div class="col vj-revelar">
+        <div class="col">
             <article class="vj-tarjeta-media h-100">
                 <div class="vj-tarjeta-media-foto">
                     <img src="~/img/portada/perro-en-vivo.webp" alt="" width="563" height="378" loading="lazy" />
@@ -122,7 +161,7 @@
                 </div>
             </article>
         </div>
-        <div class="col vj-revelar">
+        <div class="col">
             <article class="vj-tarjeta-media h-100">
                 <div class="vj-tarjeta-media-foto"><img src="~/img/portada/camara-app.webp" alt="" width="509" height="458" loading="lazy" /></div>
                 <div class="p-3">
@@ -131,7 +170,7 @@
                 </div>
             </article>
         </div>
-        <div class="col vj-revelar">
+        <div class="col">
             <article class="vj-tarjeta-media h-100">
                 <div class="vj-tarjeta-media-foto"><img src="~/img/portada/camara-domo.webp" alt="" width="490" height="250" loading="lazy" /></div>
                 <div class="p-3">
@@ -140,7 +179,7 @@
                 </div>
             </article>
         </div>
-        <div class="col vj-revelar">
+        <div class="col">
             <article class="vj-tarjeta-media h-100">
                 <div class="vj-tarjeta-media-foto"><img src="~/img/portada/camara-exterior.webp" alt="" width="305" height="628" loading="lazy" /></div>
                 <div class="p-3">
@@ -152,16 +191,24 @@
     </div>
 </section>
 
-<section class="vj-banda vj-banda-crema" aria-labelledby="titulo-nosotros">
+<section class="vj-foto-fija" aria-labelledby="titulo-foto-fija">
+    <div class="vj-foto-fija-contenido text-center">
+        <h2 id="titulo-foto-fija" class="display-5 mb-3">Usted lo ve. Nosotros lo cuidamos.</h2>
+        <p class="lead mb-4">Durante la estadía, la cámara de su perro está a un clic, desde el celular o el computador.</p>
+        <a class="btn btn-light btn-lg" asp-controller="Cuenta" asp-action="Registro">Crear cuenta</a>
+    </div>
+</section>
+
+<section class="vj-banda" aria-labelledby="titulo-nosotros">
     <div class="row align-items-center g-5">
-        <div class="col-lg-6 vj-revelar">
+        <div class="col-lg-6">
             <div class="vj-foto-nosotros">
                 <img src="~/img/portada/espacio-agilidad.webp" alt="Perros jugando con sus cuidadoras en un salón amplio" width="1000" height="666" loading="lazy" />
             </div>
         </div>
-        <div class="col-lg-6 vj-revelar">
+        <div class="col-lg-6">
             <p class="vj-sobretitulo mb-1">Quiénes somos</p>
-            <h2 id="titulo-nosotros" class="display-6 vj-titulo-pagina mb-3">Cuidado profesional <span class="vj-calido">con tecnología</span></h2>
+            <h2 id="titulo-nosotros" class="display-6 vj-titulo-pagina mb-3">Cuidado profesional con tecnología</h2>
             <p class="vj-texto-suave mb-4">VacanJef une el cuidado de una guardería con herramientas digitales para que usted sepa cómo está su perro en todo momento.</p>
             <ul class="vj-lista-chequeo list-unstyled mb-0">
                 <li>Reservas en línea con disponibilidad real</li>
@@ -175,10 +222,10 @@
     </div>
 </section>
 
-<section class="vj-banda" aria-labelledby="titulo-como-funciona">
+<section class="vj-banda vj-banda-crema" aria-labelledby="titulo-como-funciona">
     <p class="vj-sobretitulo text-center mb-1">En tres pasos</p>
     <h2 id="titulo-como-funciona" class="display-6 vj-titulo-pagina text-center mb-5">¿Cómo funciona?</h2>
-    <ol class="row g-4 list-unstyled vj-pasos vj-revelar">
+    <ol class="row g-4 list-unstyled vj-pasos">
         <li class="col-md-4">
             <span class="vj-paso-numero" aria-hidden="true">1</span>
             <h3 class="h6">Registre a su perro</h3>
@@ -197,7 +244,7 @@
     </ol>
 </section>
 
-<section class="vj-llamado mb-4 vj-revelar" aria-labelledby="titulo-llamado">
+<section class="vj-llamado mb-4" aria-labelledby="titulo-llamado">
     <div class="d-flex flex-column flex-md-row align-items-center justify-content-between gap-4 text-center text-md-start">
         <div class="d-flex flex-column flex-md-row align-items-center gap-3">
             <img class="vj-llamado-logo" src="~/img/marca/logo-club-canino.webp" alt="" width="310" height="281" loading="lazy" />
