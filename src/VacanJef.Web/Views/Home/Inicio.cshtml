@@ -1,0 +1,186 @@
+@using VacanJef.Web.Models.Inicio
+@using VacanJef.Web.Models.Observaciones
+@using VacanJef.Web.Models.Reservas
+@model InicioViewModel
+@{
+    ViewData["Title"] = "Inicio";
+    var saludo = string.IsNullOrWhiteSpace(Model.Nombre) ? "Hola" : $"Hola, {Model.Nombre}";
+}
+
+@* TT-014 / UI-004: panel de inicio según el rol. Sin estilos en línea (CSP). *@
+<header class="vj-encabezado-inicio mb-4">
+    <h1 class="h3 vj-titulo-pagina mb-1">@saludo</h1>
+    <p class="vj-texto-suave mb-0">Hoy es @Model.FechaLarga.</p>
+</header>
+
+@if (Model.Dueno is { } d)
+{
+    <div class="row g-3 mb-4">
+        <div class="col-6 col-lg-3">
+            <a class="vj-indicador" href="/Mascotas">
+                <span class="vj-indicador-valor">@d.Mascotas</span>
+                <span class="vj-indicador-texto">@(d.Mascotas == 1 ? "Mascota registrada" : "Mascotas registradas")</span>
+            </a>
+        </div>
+        <div class="col-6 col-lg-3">
+            <a class="vj-indicador" href="/Reservas">
+                <span class="vj-indicador-valor">@d.EnCurso.Count</span>
+                <span class="vj-indicador-texto">@(d.EnCurso.Count == 1 ? "Estadía en curso" : "Estadías en curso")</span>
+            </a>
+        </div>
+        <div class="col-6 col-lg-3">
+            <a class="vj-indicador" href="/Notificaciones">
+                <span class="vj-indicador-valor">@d.AvisosSinLeer</span>
+                <span class="vj-indicador-texto">Avisos sin leer</span>
+            </a>
+        </div>
+        <div class="col-6 col-lg-3">
+            <a class="vj-indicador vj-indicador-accion" href="/Reservas/Nueva">
+                <span class="vj-indicador-valor" aria-hidden="true">+</span>
+                <span class="vj-indicador-texto">Nueva reserva</span>
+            </a>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-lg-7">
+            <section class="vj-tarjeta h-100" aria-labelledby="titulo-estadias">
+                <h2 id="titulo-estadias" class="h5">En la guardería ahora</h2>
+                @if (d.EnCurso.Count == 0)
+                {
+                    <p class="vj-texto-suave mb-0">Ninguna de sus mascotas está hoy en la guardería.</p>
+                }
+                else
+                {
+                    <ul class="list-unstyled mb-0 vj-lista-inicio">
+                        @foreach (var e in d.EnCurso)
+                        {
+                            <li class="d-flex flex-column flex-sm-row justify-content-between gap-2">
+                                <div>
+                                    <strong>@e.Mascota</strong>
+                                    <span class="d-block small vj-texto-suave">Sale el @PresentacionReservas.Fecha(e.FechaSalida)</span>
+                                </div>
+                                <div class="d-flex gap-2 align-items-start">
+                                    <a class="btn btn-outline-primary btn-sm" href="/Mascotas/@e.MascotaId/Historial">Historial</a>
+                                    @if (e.TieneCamara)
+                                    {
+                                        <a class="btn btn-primary btn-sm" href="/Monitoreo">Ver en vivo</a>
+                                    }
+                                </div>
+                            </li>
+                        }
+                    </ul>
+                }
+
+                <h2 class="h6 mt-4">Próxima reserva</h2>
+                @if (d.Proxima is { } p)
+                {
+                    <p class="mb-0">
+                        <strong>@p.Mascota</strong>: del @PresentacionReservas.Fecha(p.FechaIngreso)
+                        al @PresentacionReservas.Fecha(p.FechaSalida) · @PresentacionReservas.Servicio(p.Servicio)
+                    </p>
+                }
+                else
+                {
+                    <p class="vj-texto-suave mb-0">No tiene reservas confirmadas. <a href="/Reservas/Nueva">Reservar una estadía</a></p>
+                }
+            </section>
+        </div>
+
+        <div class="col-lg-5">
+            <section class="vj-tarjeta h-100" aria-labelledby="titulo-avisos">
+                <h2 id="titulo-avisos" class="h5">Últimos avisos</h2>
+                @if (d.Avisos.Count == 0)
+                {
+                    <p class="vj-texto-suave mb-0">Todavía no tiene avisos.</p>
+                }
+                else
+                {
+                    <ul class="list-unstyled mb-3 vj-lista-inicio">
+                        @foreach (var a in d.Avisos)
+                        {
+                            <li>
+                                @if (!string.IsNullOrEmpty(a.Enlace) && a.Enlace.StartsWith('/') && !a.Enlace.StartsWith("//"))
+                                {
+                                    <a href="@a.Enlace">@a.Titulo</a>
+                                }
+                                else
+                                {
+                                    <span>@a.Titulo</span>
+                                }
+                                <span class="d-block small vj-texto-suave">@PresentacionObservaciones.FechaHora(a.CreadaEn)</span>
+                            </li>
+                        }
+                    </ul>
+                    <a class="small" href="/Notificaciones">Ver todos los avisos</a>
+                }
+            </section>
+        </div>
+    </div>
+}
+else
+{
+    var g = Model.Administracion?.Guarderia ?? Model.Guarderia!;
+    var esAdmin = Model.Administracion is not null;
+
+    if (Model.Administracion is { } adm)
+    {
+        var paso = InicioViewModel.Paso(adm.OcupadosHoy, adm.Capacidad);
+        <section class="vj-tarjeta mb-4" aria-labelledby="titulo-ocupacion">
+            <div class="d-flex justify-content-between align-items-baseline">
+                <h2 id="titulo-ocupacion" class="h5 mb-2">Ocupación de hoy</h2>
+                <span class="fw-semibold">@adm.OcupadosHoy de @adm.Capacidad cupos · @InicioViewModel.Porcentaje(adm.OcupadosHoy, adm.Capacidad)</span>
+            </div>
+            <div class="vj-barra" role="progressbar" aria-label="Ocupación de hoy"
+                 aria-valuenow="@adm.OcupadosHoy" aria-valuemin="0" aria-valuemax="@adm.Capacidad">
+                <div class="vj-barra-relleno vj-barra-@paso @(adm.OcupadosHoy >= adm.Capacidad ? "vj-barra-llena" : "")"></div>
+            </div>
+            <p class="small vj-texto-suave mt-2 mb-0">
+                @adm.ReservasProximas @(adm.ReservasProximas == 1 ? "reserva llega" : "reservas llegan") en los próximos @VacanJef.Web.Servicios.ServicioInicio.DiasProximos días ·
+                <a href="/GestionReservas">Ver ocupación de 14 días</a>
+            </p>
+        </section>
+    }
+
+    <div class="row g-3 mb-4">
+        <div class="col-6 col-lg-3">
+            <a class="vj-indicador" href="/Estadias">
+                <span class="vj-indicador-valor">@g.LlegadasHoy</span>
+                <span class="vj-indicador-texto">Llegadas por confirmar</span>
+            </a>
+        </div>
+        <div class="col-6 col-lg-3">
+            <a class="vj-indicador" href="/Estadias">
+                <span class="vj-indicador-valor">@g.SalidasHoy</span>
+                <span class="vj-indicador-texto">Salidas de hoy</span>
+            </a>
+        </div>
+        <div class="col-6 col-lg-3">
+            <a class="vj-indicador" href="/Estadias">
+                <span class="vj-indicador-valor">@g.EnCurso</span>
+                <span class="vj-indicador-texto">Mascotas en la guardería</span>
+            </a>
+        </div>
+        <div class="col-6 col-lg-3">
+            <a class="vj-indicador" href="@(esAdmin ? "/Camaras" : "/Estadias")">
+                <span class="vj-indicador-valor">@g.CamarasLibres<span class="vj-indicador-total">/@g.CamarasActivas</span></span>
+                <span class="vj-indicador-texto">Cámaras libres</span>
+            </a>
+        </div>
+    </div>
+
+    <section class="vj-tarjeta" aria-labelledby="titulo-accesos">
+        <h2 id="titulo-accesos" class="h5">Accesos rápidos</h2>
+        <p class="vj-texto-suave">Observaciones registradas hoy: <strong>@g.ObservacionesHoy</strong></p>
+        <div class="d-flex flex-wrap gap-2">
+            <a class="btn btn-primary" href="/Estadias">Ingresos y salidas</a>
+            <a class="btn btn-outline-primary" href="/Observaciones">Registrar observación</a>
+            @if (Model.Administracion is { } a2)
+            {
+                <a class="btn btn-outline-primary" href="/GestionReservas">Gestionar reservas</a>
+                <a class="btn btn-outline-primary" href="/Usuarios">Usuarios (@a2.UsuariosActivos activos)</a>
+                <a class="btn btn-outline-primary" href="/Auditoria">Auditoría</a>
+            }
+        </div>
+    </section>
+}

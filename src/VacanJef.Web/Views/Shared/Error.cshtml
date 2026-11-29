@@ -1,25 +1,20 @@
-﻿@model ErrorViewModel
+@model ErrorViewModel
 @{
-    ViewData["Title"] = "Error";
+    ViewData["Title"] = "Algo salió mal";
 }
 
-<h1 class="text-danger">Error.</h1>
-<h2 class="text-danger">An error occurred while processing your request.</h2>
-
-@if (Model.ShowRequestId)
-{
-    <p>
-        <strong>Request ID:</strong> <code>@Model.RequestId</code>
+@* TT-014: página de error en español. No muestra detalles técnicos al usuario;
+   el detalle queda en los registros de Serilog con el código de solicitud. *@
+<section class="vj-estado text-center mx-auto">
+    <p class="vj-estado-codigo" aria-hidden="true">500</p>
+    <h1 class="h3 vj-titulo-pagina">Algo salió mal</h1>
+    <p class="vj-texto-suave">
+        Tuvimos un problema al procesar su solicitud. Intente de nuevo en unos minutos.
+        Si el problema continúa, avise al administrador de la guardería.
     </p>
-}
-
-<h3>Development Mode</h3>
-<p>
-    Swapping to <strong>Development</strong> environment will display more detailed information about the error that occurred.
-</p>
-<p>
-    <strong>The Development environment shouldn't be enabled for deployed applications.</strong>
-    It can result in displaying sensitive information from exceptions to end users.
-    For local debugging, enable the <strong>Development</strong> environment by setting the <strong>ASPNETCORE_ENVIRONMENT</strong> environment variable to <strong>Development</strong>
-    and restarting the app.
-</p>
+    @if (Model?.ShowRequestId == true)
+    {
+        <p class="small vj-texto-suave">Código de la solicitud: <code>@Model.RequestId</code></p>
+    }
+    <a class="btn btn-primary" asp-controller="Home" asp-action="Index">Ir al inicio</a>
+</section>

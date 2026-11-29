@@ -2,37 +2,67 @@
     ViewData["Title"] = "Inicio";
 }
 
-<section class="vj-portada text-center mb-5">
-    <h1 class="display-5 vj-titulo-pagina mb-3">Tu perro en buenas manos, y a la vista</h1>
-    <p class="lead vj-texto-suave mb-4">
-        Reserva su estadía, comparte su historial de salud y míralo en vivo desde cualquier lugar.
-    </p>
-    @if (User.Identity?.IsAuthenticated != true)
-    {
-        <div class="d-flex flex-column flex-sm-row justify-content-center gap-2">
-            <a class="btn btn-primary btn-lg" asp-controller="Cuenta" asp-action="Registro">Crear cuenta</a>
-            <a class="btn btn-outline-primary btn-lg" asp-controller="Cuenta" asp-action="IniciarSesion">Iniciar sesión</a>
+@* Portada pública (visitantes). Con sesión, HomeController muestra el panel de cada rol (Inicio.cshtml). *@
+<section class="vj-portada vj-portada-grande mb-5">
+    <div class="row align-items-center g-4">
+        <div class="col-lg-7 text-center text-lg-start">
+            <p class="vj-etiqueta mb-2">Guardería canina con monitoreo en vivo</p>
+            <h1 class="display-5 vj-titulo-pagina mb-3">Tu perro en buenas manos, y a la vista</h1>
+            <p class="lead vj-texto-suave mb-4">
+                Reserva su estadía, comparte su historial de salud y míralo en vivo desde cualquier lugar.
+            </p>
+            <div class="d-flex flex-column flex-sm-row justify-content-center justify-content-lg-start gap-2">
+                <a class="btn btn-primary btn-lg" asp-controller="Cuenta" asp-action="Registro">Crear cuenta</a>
+                <a class="btn btn-outline-primary btn-lg" asp-controller="Cuenta" asp-action="IniciarSesion">Iniciar sesión</a>
+            </div>
         </div>
-    }
+        <div class="col-lg-5 text-center d-none d-lg-block">
+            <img class="vj-portada-logo" src="~/img/logo-vacanjef.svg" alt="" width="220" height="220" />
+        </div>
+    </div>
 </section>
 
-<div class="row g-4">
+<div class="row g-4 mb-5">
     <div class="col-md-4">
         <div class="vj-tarjeta h-100">
+            <svg class="vj-icono mb-2" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V2h-2v2H9V2H7Zm-2 8h14v10H5V10Zm2 2v2h2v-2H7Zm4 0v2h2v-2h-2Zm4 0v2h2v-2h-2Z"/></svg>
             <h2 class="h5">Reservas con disponibilidad real</h2>
             <p class="vj-texto-suave mb-0">Elige las fechas y confirma el cupo al instante.</p>
         </div>
     </div>
     <div class="col-md-4">
         <div class="vj-tarjeta h-100">
+            <svg class="vj-icono mb-2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35 10.55 20C5.4 15.36 2 12.28 2 8.5A5.5 5.5 0 0 1 7.5 3c1.74 0 3.41.81 4.5 2.09A6 6 0 0 1 16.5 3 5.5 5.5 0 0 1 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35Z"/></svg>
             <h2 class="h5">Historial de salud</h2>
-            <p class="vj-texto-suave mb-0">Vacunas, alergias y cuidados especiales en un solo lugar.</p>
+            <p class="vj-texto-suave mb-0">Vacunas, alergias, cuidados y observaciones de cada estadía en un solo lugar.</p>
         </div>
     </div>
     <div class="col-md-4">
         <div class="vj-tarjeta h-100">
+            <svg class="vj-icono mb-2" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 10.5V7a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3.5l4 4v-11l-4 4Z"/></svg>
             <h2 class="h5">Monitoreo privado</h2>
             <p class="vj-texto-suave mb-0">Solo tú ves la cámara de tu mascota durante su estadía.</p>
         </div>
     </div>
 </div>
+
+<section class="mb-4" aria-labelledby="titulo-como-funciona">
+    <h2 id="titulo-como-funciona" class="h4 vj-titulo-pagina text-center mb-4">¿Cómo funciona?</h2>
+    <ol class="row g-4 list-unstyled vj-pasos">
+        <li class="col-md-4">
+            <span class="vj-paso-numero" aria-hidden="true">1</span>
+            <h3 class="h6">Registra a tu perro</h3>
+            <p class="vj-texto-suave mb-0">Crea tu cuenta y agrega su foto, vacunas, alergias y medicamentos.</p>
+        </li>
+        <li class="col-md-4">
+            <span class="vj-paso-numero" aria-hidden="true">2</span>
+            <h3 class="h6">Reserva su estadía</h3>
+            <p class="vj-texto-suave mb-0">Elige las fechas y el servicio; ves el costo antes de confirmar.</p>
+        </li>
+        <li class="col-md-4">
+            <span class="vj-paso-numero" aria-hidden="true">3</span>
+            <h3 class="h6">Síguelo desde donde estés</h3>
+            <p class="vj-texto-suave mb-0">Míralo en vivo y recibe avisos cuando el cuidador registre una novedad.</p>
+        </li>
+    </ol>
+</section>
