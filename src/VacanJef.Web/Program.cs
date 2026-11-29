@@ -106,6 +106,9 @@ if (!app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 app.UseMiddleware<CabecerasSeguridadMiddleware>();
 
+// TT-014: 404 y otros códigos sin contenido se muestran con una página en español (el código se conserva)
+app.UseStatusCodePagesWithReExecute("/Home/Estado/{0}");
+
 // TT-008: una línea por petición (método, ruta, código y tiempo). Nunca registra el contenido
 // de los formularios. Las consultas a /salud se omiten para no llenar los registros.
 app.UseSerilogRequestLogging(opciones =>

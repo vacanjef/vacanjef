@@ -171,3 +171,149 @@
 .vj-muestra-exito { background-color: var(--vj-exito); }
 .vj-muestra-advertencia { background-color: var(--vj-advertencia); }
 .vj-muestra-peligro { background-color: var(--vj-peligro); }
+/* =========================================================================
+   TT-014: logo, portada, panel de inicio por rol y páginas de estado
+   ========================================================================= */
+
+/* Marca en la barra superior */
+.vj-marca {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+}
+.vj-marca img {
+  width: 2rem;
+  height: 2rem;
+}
+
+/* Portada */
+.vj-portada-grande {
+  padding: 3rem 2rem;
+}
+.vj-portada-logo {
+  max-width: 100%;
+  height: auto;
+}
+.vj-etiqueta {
+  display: inline-block;
+  padding: .25rem .75rem;
+  border-radius: 999px;
+  background-color: var(--vj-superficie);
+  color: var(--vj-primario-oscuro);
+  font-size: .875rem;
+  font-weight: 600;
+}
+.vj-icono {
+  width: 2rem;
+  height: 2rem;
+  fill: var(--vj-primario);
+}
+.vj-pasos li {
+  text-align: center;
+}
+.vj-paso-numero {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin-bottom: .75rem;
+  border-radius: 50%;
+  background-color: var(--vj-acento);
+  color: var(--vj-texto);
+  font-weight: 700;
+}
+
+/* Panel de inicio: indicadores */
+.vj-indicador {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 1.25rem;
+  background-color: var(--vj-superficie);
+  border: 1px solid var(--vj-borde);
+  border-radius: var(--vj-radio);
+  box-shadow: var(--vj-sombra);
+  color: var(--vj-texto);
+  text-decoration: none;
+  transition: border-color .15s ease-in-out, transform .15s ease-in-out;
+}
+.vj-indicador:hover,
+.vj-indicador:focus-visible {
+  border-color: var(--vj-primario);
+  color: var(--vj-texto);
+  transform: translateY(-2px);
+}
+.vj-indicador-valor {
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--vj-primario);
+}
+.vj-indicador-total {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--vj-texto-suave);
+}
+.vj-indicador-texto {
+  color: var(--vj-texto-suave);
+  font-size: .9rem;
+}
+.vj-indicador-accion {
+  background-color: var(--vj-primario);
+  border-color: var(--vj-primario);
+}
+.vj-indicador-accion .vj-indicador-valor,
+.vj-indicador-accion .vj-indicador-texto,
+.vj-indicador-accion:hover,
+.vj-indicador-accion:focus-visible {
+  color: #FFFFFF;
+}
+.vj-lista-inicio > li {
+  padding: .75rem 0;
+  border-bottom: 1px solid var(--vj-borde);
+}
+.vj-lista-inicio > li:last-child {
+  border-bottom: 0;
+}
+
+/* Barra de ocupación (anchos en pasos de 10 %: la CSP no permite style="") */
+.vj-barra {
+  height: .75rem;
+  border-radius: 999px;
+  background-color: var(--vj-primario-claro);
+  overflow: hidden;
+}
+.vj-barra-relleno {
+  height: 100%;
+  background-color: var(--vj-primario);
+}
+.vj-barra-llena { background-color: var(--vj-advertencia); }
+.vj-barra-0 { width: 0; }
+.vj-barra-10 { width: 10%; }
+.vj-barra-20 { width: 20%; }
+.vj-barra-30 { width: 30%; }
+.vj-barra-40 { width: 40%; }
+.vj-barra-50 { width: 50%; }
+.vj-barra-60 { width: 60%; }
+.vj-barra-70 { width: 70%; }
+.vj-barra-80 { width: 80%; }
+.vj-barra-90 { width: 90%; }
+.vj-barra-100 { width: 100%; }
+
+/* Páginas de estado (404) y error */
+.vj-estado {
+  max-width: 34rem;
+  padding: 3rem 1rem;
+}
+.vj-estado-codigo {
+  font-size: 4rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--vj-acento);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vj-indicador { transition: none; }
+  .vj-indicador:hover, .vj-indicador:focus-visible { transform: none; }
+}

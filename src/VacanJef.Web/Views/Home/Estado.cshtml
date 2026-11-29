@@ -1,0 +1,23 @@
+@model int
+@{
+    var noEncontrada = Model == 404;
+    ViewData["Title"] = noEncontrada ? "Página no encontrada" : "Algo salió mal";
+}
+
+<section class="vj-estado text-center mx-auto">
+    <p class="vj-estado-codigo" aria-hidden="true">@Model</p>
+    @if (noEncontrada)
+    {
+        <h1 class="h3 vj-titulo-pagina">No encontramos esta página</h1>
+        <p class="vj-texto-suave">
+            Puede que el enlace esté mal escrito o que la página ya no exista.
+            Revise la dirección o vuelva al inicio.
+        </p>
+    }
+    else
+    {
+        <h1 class="h3 vj-titulo-pagina">No pudimos atender su solicitud</h1>
+        <p class="vj-texto-suave">Intente de nuevo en unos minutos. Si el problema continúa, avise al administrador.</p>
+    }
+    <a class="btn btn-primary" asp-controller="Home" asp-action="Index">Ir al inicio</a>
+</section>
