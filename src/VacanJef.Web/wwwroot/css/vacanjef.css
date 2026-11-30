@@ -1170,3 +1170,148 @@ main#contenido::before {
 @media (prefers-reduced-motion: reduce) {
   .vj-hero-marca-logo { animation: none; }
 }
+
+/* =========================================================================
+   TT-014: inicio de sesión y registro dinámicos (módulo Cuenta)
+   Fondo con fotos que se relevan, fotos tipo polaroid que giran y flotan,
+   y el formulario de vidrio que entra girando. Todo en CSS (CSP).
+   ========================================================================= */
+
+.vj-modulo-cuenta main#contenido { overflow: clip; }
+.vj-modulo-cuenta main#contenido::before,
+.vj-modulo-cuenta main#contenido::after {
+  content: "";
+  position: absolute;
+  inset: -2rem;
+  z-index: -1;
+  height: auto;
+  background-position: center;
+  background-size: cover;
+  filter: blur(7px) saturate(1.35);
+}
+.vj-modulo-cuenta main#contenido::before {
+  background-image: linear-gradient(135deg, rgba(10, 30, 50, .5), rgba(207, 96, 19, .25)), url("/img/portada/perro-pastor.webp");
+  animation: vj-fondo-a 24s linear infinite, vj-acercar 12s ease-in-out infinite alternate;
+}
+.vj-modulo-cuenta main#contenido::after {
+  background-image: linear-gradient(135deg, rgba(10, 30, 50, .5), rgba(207, 96, 19, .25)), url("/img/portada/perro-golden.webp");
+  opacity: 0;
+  animation: vj-fondo-b 24s linear infinite, vj-acercar 12s ease-in-out -6s infinite alternate;
+}
+@keyframes vj-fondo-a {
+  0%, 30% { background-image: linear-gradient(135deg, rgba(10, 30, 50, .5), rgba(207, 96, 19, .25)), url("/img/portada/perro-pastor.webp"); }
+  35%, 80% { background-image: linear-gradient(135deg, rgba(10, 30, 50, .5), rgba(207, 96, 19, .25)), url("/img/portada/perro-husky.webp"); }
+  85%, 100% { background-image: linear-gradient(135deg, rgba(10, 30, 50, .5), rgba(207, 96, 19, .25)), url("/img/portada/perro-pastor.webp"); }
+}
+@keyframes vj-fondo-b {
+  0%, 20% { opacity: 0; background-image: linear-gradient(135deg, rgba(10, 30, 50, .5), rgba(207, 96, 19, .25)), url("/img/portada/perro-golden.webp"); }
+  25%, 45% { opacity: 1; }
+  50% { opacity: 0; background-image: linear-gradient(135deg, rgba(10, 30, 50, .5), rgba(207, 96, 19, .25)), url("/img/portada/perro-golden.webp"); }
+  55%, 70% { opacity: 0; background-image: linear-gradient(135deg, rgba(10, 30, 50, .5), rgba(207, 96, 19, .25)), url("/img/portada/perro-en-vivo.webp"); }
+  75%, 95% { opacity: 1; }
+  100% { opacity: 0; background-image: linear-gradient(135deg, rgba(10, 30, 50, .5), rgba(207, 96, 19, .25)), url("/img/portada/perro-en-vivo.webp"); }
+}
+@keyframes vj-acercar {
+  from { transform: scale(1); }
+  to { transform: scale(1.08); }
+}
+
+/* El formulario entra girando en 3D */
+.vj-modulo-cuenta main#contenido .row.justify-content-center { position: relative; padding: 1.5rem 0 2.5rem; }
+.vj-modulo-cuenta main#contenido .row.justify-content-center > [class*="col-"] {
+  position: relative;
+  background-color: rgba(255, 255, 255, .72);
+  animation: vj-tarjeta-giro 1s cubic-bezier(.2, .9, .25, 1.05) both;
+}
+@keyframes vj-tarjeta-giro {
+  from { opacity: 0; transform: perspective(1400px) rotateY(-32deg) rotateX(8deg) translateY(2rem); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Fotos tipo polaroid alrededor del formulario (pantallas grandes) */
+.vj-modulo-cuenta main#contenido .row.justify-content-center::before,
+.vj-modulo-cuenta main#contenido .row.justify-content-center::after,
+.vj-modulo-cuenta main#contenido .row.justify-content-center > [class*="col-"]::before,
+.vj-modulo-cuenta main#contenido .row.justify-content-center > [class*="col-"]::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  display: none;
+  width: 10.5rem;
+  aspect-ratio: 4 / 5;
+  background-color: #FFFFFF;
+  background-position: center;
+  background-size: cover;
+  border: .55rem solid #FFFFFF;
+  border-bottom-width: 2.2rem;
+  border-radius: .35rem;
+  box-shadow: 0 18px 40px rgba(10, 30, 50, .45);
+  pointer-events: none;
+  animation: vj-polaroid-entrada 1.2s cubic-bezier(.2, .9, .3, 1.2) both, vj-flotar-foto 7s ease-in-out 1.2s infinite;
+}
+@media (min-width: 992px) {
+  .vj-modulo-cuenta main#contenido .row.justify-content-center::before,
+  .vj-modulo-cuenta main#contenido .row.justify-content-center::after,
+  .vj-modulo-cuenta main#contenido .row.justify-content-center > [class*="col-"]::before,
+  .vj-modulo-cuenta main#contenido .row.justify-content-center > [class*="col-"]::after { display: block; }
+}
+.vj-modulo-cuenta main#contenido .row.justify-content-center::before {
+  top: 1rem;
+  left: 6%;
+  rotate: -12deg;
+  background-image: url("/img/portada/perro-husky.webp");
+  animation-delay: .25s, 1.45s;
+}
+.vj-modulo-cuenta main#contenido .row.justify-content-center::after {
+  right: 6%;
+  bottom: 1rem;
+  rotate: 10deg;
+  background-image: url("/img/portada/perro-golden.webp");
+  animation-delay: .4s, 2.2s;
+  animation-duration: 1.2s, 8s;
+}
+.vj-modulo-cuenta main#contenido .row.justify-content-center > [class*="col-"]::before {
+  top: 55%;
+  left: -12.5rem;
+  rotate: 7deg;
+  width: 9rem;
+  background-image: url("/img/portada/perro-en-vivo.webp");
+  animation-delay: .55s, 1.8s;
+  animation-duration: 1.2s, 9s;
+}
+.vj-modulo-cuenta main#contenido .row.justify-content-center > [class*="col-"]::after {
+  top: 6%;
+  right: -12rem;
+  rotate: -6deg;
+  width: 9rem;
+  background-image: url("/img/portada/perro-pastor.webp");
+  animation-delay: .7s, 2.6s;
+  animation-duration: 1.2s, 7.5s;
+}
+@keyframes vj-polaroid-entrada {
+  from { opacity: 0; scale: .3; transform: rotate(-200deg); }
+  to { opacity: 1; scale: 1; transform: rotate(0deg); }
+}
+@keyframes vj-flotar-foto {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -14px; }
+}
+
+/* Botón principal con brillo al pasar el mouse */
+.vj-modulo-cuenta .btn-primary {
+  background-image: linear-gradient(120deg, transparent 30%, rgba(246, 180, 44, .45) 50%, transparent 70%);
+  background-size: 250% 100%;
+  background-position: 120% 0;
+  transition: background-position .7s ease, box-shadow var(--vj-transicion), transform var(--vj-transicion);
+}
+.vj-modulo-cuenta .btn-primary:hover { background-position: -20% 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .vj-modulo-cuenta main#contenido::before,
+  .vj-modulo-cuenta main#contenido::after,
+  .vj-modulo-cuenta main#contenido .row.justify-content-center > [class*="col-"],
+  .vj-modulo-cuenta main#contenido .row.justify-content-center::before,
+  .vj-modulo-cuenta main#contenido .row.justify-content-center::after,
+  .vj-modulo-cuenta main#contenido .row.justify-content-center > [class*="col-"]::before,
+  .vj-modulo-cuenta main#contenido .row.justify-content-center > [class*="col-"]::after { animation: none; }
+}
