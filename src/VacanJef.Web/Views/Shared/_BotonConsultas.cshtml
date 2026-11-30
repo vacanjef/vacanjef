@@ -1,0 +1,63 @@
+@* HU-018: chat flotante abajo a la derecha para que el dueño pregunte desde cualquier página.
+   Muestra su consulta abierta más reciente o, si no tiene, el formulario para abrir una.
+   Sin estilos ni scripts en línea (CSP): estilos en chat-flotante.css y lógica en chat-flotante.js. *@
+@using System.Security.Claims
+@using VacanJef.Core.Constantes
+@inject VacanJef.Web.Servicios.ServicioChat Chat
+@if (User.IsInRole(Roles.Dueno) && !Context.Request.Path.StartsWithSegments("/Mensajes"))
+{
+    var noLeidos = int.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier), out var usuarioId)
+        ? await Chat.ContarNoLeidosAsync(usuarioId, esPersonal: false)
+        : 0;
+
+    <link rel="stylesheet" href="~/css/chat-flotante.css" asp-append-version="true" />
+
+    <div class="vj-chat-flotante">
+        <section id="vj-cf-panel" class="vj-cf-panel card shadow d-none" role="dialog" aria-labelledby="vj-cf-titulo">
+            <header class="vj-cf-cabecera card-header d-flex justify-content-between align-items-center">
+                <strong id="vj-cf-titulo">Chat VacanJef</strong>
+                <button type="button" id="vj-cf-cerrar" class="btn-close btn-close-white" aria-label="Cerrar el chat"></button>
+            </header>
+
+            <div class="vj-cf-cuerpo card-body">
+                <p id="vj-cf-cargando" class="small vj-texto-suave mb-0">Cargando…</p>
+                <p id="vj-cf-asunto" class="small fw-semibold mb-2 d-none"></p>
+                <ol id="vj-cf-mensajes" class="list-unstyled mb-0" aria-live="polite"></ol>
+
+                <form id="vj-cf-nueva" class="d-none" asp-controller="Mensajes" asp-action="Nueva" method="post">
+                    <p class="small mb-2">¿En qué podemos ayudarle? Le responde un cuidador o un administrador.</p>
+                    <label for="vj-cf-asunto-input" class="visually-hidden">Asunto</label>
+                    <input id="vj-cf-asunto-input" name="Asunto" class="form-control form-control-sm mb-2"
+                           maxlength="120" placeholder="Asunto" required />
+                    <label for="vj-cf-pregunta" class="visually-hidden">Su pregunta</label>
+                    <textarea id="vj-cf-pregunta" name="Mensaje" class="form-control form-control-sm mb-2"
+                              rows="3" maxlength="1000" placeholder="Escriba su pregunta" required></textarea>
+                    <button type="submit" class="btn btn-primary btn-sm w-100">Enviar consulta</button>
+                </form>
+            </div>
+
+            <footer class="card-footer">
+                <div id="vj-cf-error" class="alert alert-danger py-1 px-2 small mb-2 d-none" role="alert"></div>
+                <form id="vj-cf-enviar" class="d-none mb-2" asp-controller="Mensajes" asp-action="Enviar" asp-route-id="0" method="post">
+                    <div class="d-flex gap-2">
+                        <label for="vj-cf-texto" class="visually-hidden">Mensaje</label>
+                        <textarea id="vj-cf-texto" name="Texto" class="form-control form-control-sm" rows="1"
+                                  maxlength="1000" placeholder="Escriba un mensaje" required></textarea>
+                        <button type="submit" class="btn btn-primary btn-sm">Enviar</button>
+                    </div>
+                </form>
+                <a class="small" asp-controller="Mensajes" asp-action="Index">Ver todas mis consultas</a>
+            </footer>
+        </section>
+
+        <button type="button" id="vj-cf-boton" class="vj-cf-boton btn btn-primary rounded-pill shadow"
+                aria-expanded="false" aria-controls="vj-cf-panel"
+                aria-label="Chat, mensajes sin leer: @noLeidos">
+            💬 Chat
+            <span id="vj-cf-aviso" class="badge rounded-pill text-bg-warning ms-1 @(noLeidos == 0 ? "d-none" : "")">@(noLeidos > 99 ? "99+" : noLeidos.ToString())</span>
+        </button>
+    </div>
+
+    <script src="~/js/mensajes-contador.js" asp-append-version="true" defer></script>
+    <script src="~/js/chat-flotante.js" asp-append-version="true" defer></script>
+}

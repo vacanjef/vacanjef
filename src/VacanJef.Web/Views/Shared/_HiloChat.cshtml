@@ -1,0 +1,57 @@
+@* HU-018: hilo de una consulta (lo usan Mensajes y Consultas). Los textos se muestran codificados por Razor. *@
+@model VacanJef.Web.Models.Chat.HiloChatViewModel
+@using VacanJef.Core.Enums
+@{
+    var conversacion = Model.Conversacion;
+    var cerrada = conversacion.Estado == EstadoConversacion.Cerrada;
+}
+
+<div id="vj-chat" class="vj-tarjeta" data-conversacion="@conversacion.Id" data-personal="@(Model.VistaPersonal ? "true" : "false")">
+    <ol id="vj-chat-mensajes" class="list-unstyled mb-3" aria-live="polite">
+        @foreach (var mensaje in conversacion.Mensajes)
+        {
+            var propio = mensaje.DelPersonal == Model.VistaPersonal;
+            <li class="d-flex mb-2 @(propio ? "justify-content-end" : "justify-content-start")" data-mensaje="@mensaje.Id">
+                <div class="p-2 rounded col-10 col-md-8 @(propio ? "bg-primary-subtle" : "bg-light border")">
+                    <div class="small vj-texto-suave">@mensaje.Autor · @mensaje.Hora</div>
+                    <p class="mb-0 text-break">
+                        @{ var lineas = mensaje.Texto.Split('\n'); }
+                        @for (var i = 0; i < lineas.Length; i++)
+                        {
+                            @lineas[i].TrimEnd('\r')
+                            if (i < lineas.Length - 1)
+                            {
+                                <br />
+                            }
+                        }
+                    </p>
+                </div>
+            </li>
+        }
+    </ol>
+
+    <div id="vj-chat-error" class="alert alert-danger py-2 d-none" role="alert"></div>
+
+    @if (cerrada)
+    {
+        <div class="alert alert-secondary mb-0" role="status">
+            Esta consulta está cerrada y ya no recibe mensajes.
+            @if (!Model.VistaPersonal)
+            {
+                <a asp-controller="Mensajes" asp-action="Nueva">Escribir una consulta nueva</a>
+            }
+        </div>
+    }
+    else
+    {
+        <form id="vj-chat-formulario" asp-controller="@Model.Controlador" asp-action="@Model.AccionEnviar"
+              asp-route-id="@conversacion.Id" method="post">
+            <label for="vj-chat-texto" class="form-label">Escriba su mensaje</label>
+            <textarea id="vj-chat-texto" name="Texto" class="form-control mb-2" rows="3" maxlength="1000" required></textarea>
+            <div class="d-flex justify-content-between align-items-center">
+                <span class="small vj-texto-suave">Máximo 1000 caracteres.</span>
+                <button type="submit" class="btn btn-primary">Enviar</button>
+            </div>
+        </form>
+    }
+</div>

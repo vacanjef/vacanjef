@@ -16,6 +16,8 @@ public class VacanJefDbContext : IdentityDbContext<Usuario, IdentityRole<int>, i
     public DbSet<Observacion> Observaciones => Set<Observacion>();
     public DbSet<Notificacion> Notificaciones => Set<Notificacion>();
     public DbSet<Auditoria> Auditorias => Set<Auditoria>();
+    public DbSet<Conversacion> Conversaciones => Set<Conversacion>();
+    public DbSet<MensajeChat> MensajesChat => Set<MensajeChat>();
 
     protected override void OnModelCreating(ModelBuilder builder)
     {

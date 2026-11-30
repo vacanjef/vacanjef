@@ -1,0 +1,40 @@
+@model VacanJef.Web.Models.Chat.NuevaConsultaViewModel
+@{
+    ViewData["Title"] = "Nueva consulta";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <h1 class="h3 vj-titulo-pagina mb-2">Nueva consulta</h1>
+        <p class="vj-texto-suave mb-4">
+            Cuéntenos su pregunta o inquietud. Un cuidador o un administrador le responderá por este chat
+            y le llegará un aviso a la campana.
+        </p>
+
+        <form asp-action="Nueva" method="post" novalidate class="vj-tarjeta">
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2" role="alert"></div>
+
+            <div class="mb-3">
+                <label asp-for="Asunto" class="form-label"></label>
+                <input asp-for="Asunto" class="form-control" maxlength="120" placeholder="Ej.: Horario de entrega de Toby" />
+                <span asp-validation-for="Asunto" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Mensaje" class="form-label"></label>
+                <textarea asp-for="Mensaje" class="form-control" rows="5" maxlength="1000"></textarea>
+                <div class="form-text">Máximo 1000 caracteres. No escriba contraseñas ni datos de tarjetas.</div>
+                <span asp-validation-for="Mensaje" class="text-danger"></span>
+            </div>
+
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-primary">Enviar consulta</button>
+                <a asp-action="Index" class="btn btn-link">Cancelar</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,47 @@
+/* HU-018: chat flotante del dueño, abajo a la derecha */
+.vj-chat-flotante {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 1045;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: .5rem;
+}
+
+.vj-cf-panel {
+  width: min(360px, calc(100vw - 2rem));
+  max-height: min(520px, calc(100vh - 7rem));
+  display: flex;
+  flex-direction: column;
+}
+
+.vj-cf-panel.d-none {
+  display: none !important;
+}
+
+.vj-cf-cabecera {
+  background-color: var(--vj-primario, #0B6E7F);
+  color: #fff;
+}
+
+.vj-cf-cuerpo {
+  flex: 1 1 auto;
+  min-height: 160px;
+  overflow-y: auto;
+}
+
+.vj-cf-burbuja {
+  max-width: 85%;
+}
+
+.vj-cf-boton {
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
+
+/* Los avisos de notificaciones (HU-009) se muestran encima del botón del chat */
+#vj-avisos {
+  bottom: 4.5rem !important;
+}

@@ -8,4 +8,6 @@ public static class EventosNotificacion
     public const string ReservaCancelada = "EVT-RESERVA-CANCELADA";   // al dueño (HU-006)
     public const string ObservacionRegistrada = "EVT-OBSERVACION";         // al dueño (HU-008)
     public const string ObservacionCorregida = "EVT-OBSERVACION-CORREGIDA"; // al dueño (HU-008, RN-006)
+    public const string ConsultaNueva = "EVT-CONSULTA-NUEVA";               // al personal (HU-018)
+    public const string ConsultaRespondida = "EVT-CONSULTA-RESPONDIDA";     // al dueño (HU-018)
 }

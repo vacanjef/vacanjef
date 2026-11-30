@@ -15,3 +15,6 @@ public enum TipoObservacion { Salud, Comportamiento, Alimentacion, Actividad }
 public enum CanalNotificacion { Plataforma, Correo }
 
 public enum EstadoNotificacion { Pendiente, Enviada, Fallida }
+
+// HU-018: estado de una consulta del chat
+public enum EstadoConversacion { Abierta, Cerrada }

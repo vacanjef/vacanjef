@@ -15,12 +15,14 @@ public static class MenuNavegacion
         new("Reservas", "/Reservas"),
         new("Monitoreo", "/Monitoreo"),
         new("Notificaciones", "/Notificaciones"),
+        new("Mensajes", "/Mensajes"),
     ];
 
     private static readonly IReadOnlyList<ElementoMenu> MenuCuidador =
     [
         new("Estadías", "/Estadias"),
         new("Observaciones", "/Observaciones"),
+        new("Consultas", "/Consultas"),
         new("Monitoreo", "/Monitoreo"),
     ];
 
@@ -31,6 +33,7 @@ public static class MenuNavegacion
         new("Estadías", "/Estadias"),
         new("Cámaras", "/Camaras"),
         new("Observaciones", "/Observaciones"),
+        new("Consultas", "/Consultas"),
         new("Auditoría", "/Auditoria"),
     ];
 
