@@ -15,7 +15,10 @@ public class DisenoTests(FabricaVacanJef fabrica) : IClassFixture<FabricaVacanJe
 
         Assert.Contains("mo funciona?", html);
         Assert.Contains("/img/favicon.svg", html);
-        Assert.Contains("/img/logo-vacanjef.svg", html);
+        Assert.Contains("/img/marca/logo-club-canino.webp", html);
+        Assert.Contains("carruselPortada", html);
+        Assert.Contains("carruselDia", html);
+        Assert.Contains("vj-modulo-home vj-visitante", html);
         Assert.Contains("Crear cuenta", html);
     }
 
@@ -50,6 +53,24 @@ public class DisenoTests(FabricaVacanJef fabrica) : IClassFixture<FabricaVacanJe
         Assert.Contains("Llegadas por confirmar", html);
         Assert.Contains("/GestionReservas", html);
         Assert.Contains("vj-barra-", html);
+    }
+
+    [Fact]
+    public async Task IniciarSesion_LlevaLaClaseDelModuloParaSuFoto()
+    {
+        using var cliente = fabrica.CrearCliente();
+
+        var html = await cliente.GetStringAsync("/Cuenta/IniciarSesion");
+
+        Assert.Contains("vj-modulo-cuenta vj-visitante", html);
+    }
+
+    [Fact]
+    public async Task Inicio_ConSesion_LlevaLaClaseDeSesion()
+    {
+        var html = await InicioComoAsync(Roles.Dueno);
+
+        Assert.Contains("vj-modulo-home vj-sesion", html);
     }
 
     [Fact]
