@@ -4,26 +4,30 @@
     var menu = MenuNavegacion.Para(User);
     var rutaActual = Context.Request.Path.Value;
     var ambiente = IndicadorAmbiente.Etiqueta(Entorno);
+    // TT-014: clase del módulo para la foto de fondo de cada página (vacanjef.css)
+    var modulo = ViewContext.RouteData.Values["controller"]?.ToString()?.ToLowerInvariant() ?? "home";
+    var claseCuerpo = $"vj-modulo-{modulo} " + (User.Identity?.IsAuthenticated == true ? "vj-sesion" : "vj-visitante");
 }
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#0B6E7F" />
+    <meta name="theme-color" content="#0E3A63" />
+    <link rel="icon" href="~/img/favicon.svg" type="image/svg+xml" />
     <title>@ViewData["Title"] · VacanJef</title>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/vacanjef.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/VacanJef.Web.styles.css" asp-append-version="true" />
 </head>
-<body class="d-flex flex-column min-vh-100">
+<body class="d-flex flex-column min-vh-100 @claseCuerpo">
     <a class="vj-saltar visually-hidden-focusable" href="#contenido">Saltar al contenido</a>
 
     <header>
         <nav class="navbar navbar-expand-lg navbar-dark navbar-vj" aria-label="Navegación principal">
             <div class="container">
-                <a class="navbar-brand" asp-controller="Home" asp-action="Index">VacanJef</a>
+                <a class="navbar-brand vj-marca" asp-controller="Home" asp-action="Index"><img src="~/img/marca/logo-club-canino.webp" alt="" width="44" height="40" />VacanJef</a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal"
                         aria-controls="menuPrincipal" aria-expanded="false" aria-label="Abrir menú">
                     <span class="navbar-toggler-icon"></span>
