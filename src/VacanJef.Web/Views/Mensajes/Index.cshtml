@@ -1,0 +1,52 @@
+@model IReadOnlyList<VacanJef.Web.Models.Chat.ConversacionResumen>
+@using VacanJef.Core.Enums
+@using VacanJef.Web.Models.Observaciones
+@{
+    ViewData["Title"] = "Mensajes";
+}
+
+<div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2 mb-3">
+    <div>
+        <h1 class="h3 mb-0 vj-titulo-pagina">Mensajes</h1>
+        <p class="vj-texto-suave mb-0">Escríbanos sus preguntas o inquietudes. El equipo de la guardería le responde aquí.</p>
+    </div>
+    <a asp-action="Nueva" class="btn btn-primary">Nueva consulta</a>
+</div>
+
+@if (TempData["Mensaje"] is string mensaje)
+{
+    <div class="alert alert-success" role="status">@mensaje</div>
+}
+
+@if (Model.Count == 0)
+{
+    <div class="text-center vj-texto-suave py-5 border rounded">
+        <p class="mb-3">Todavía no ha escrito ninguna consulta.</p>
+        <a asp-action="Nueva" class="btn btn-outline-primary">Escribir la primera</a>
+    </div>
+}
+else
+{
+    <div class="list-group">
+        @foreach (var consulta in Model)
+        {
+            <a class="list-group-item list-group-item-action d-flex justify-content-between align-items-center gap-2"
+               asp-action="Conversacion" asp-route-id="@consulta.Id">
+                <span>
+                    <span class="fw-semibold">@consulta.Asunto</span>
+                    <span class="d-block small vj-texto-suave">Último mensaje: @PresentacionObservaciones.FechaHora(consulta.UltimoMensajeEn)</span>
+                </span>
+                <span class="d-flex gap-1">
+                    @if (consulta.NoLeidos > 0)
+                    {
+                        <span class="badge text-bg-primary">@consulta.NoLeidos sin leer</span>
+                    }
+                    @if (consulta.Estado == EstadoConversacion.Cerrada)
+                    {
+                        <span class="badge text-bg-secondary">Cerrada</span>
+                    }
+                </span>
+            </a>
+        }
+    </div>
+}

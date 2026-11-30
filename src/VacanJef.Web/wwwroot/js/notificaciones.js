@@ -66,6 +66,9 @@
         .withAutomaticReconnect()
         .build();
 
+    // HU-018: el chat (chat.js) reutiliza esta misma conexión
+    window.vjConexion = conexion;
+
     conexion.on("notificacion", function (datos) {
         actualizarContador(datos.noLeidas);
         if (datos.notificacion) {

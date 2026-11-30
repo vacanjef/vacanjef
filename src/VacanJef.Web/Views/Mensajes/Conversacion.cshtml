@@ -1,0 +1,24 @@
+@model VacanJef.Web.Models.Chat.HiloChatViewModel
+@{
+    ViewData["Title"] = Model.Conversacion.Asunto;
+}
+
+<nav aria-label="Ruta" class="mb-2">
+    <a asp-action="Index">← Mis mensajes</a>
+</nav>
+<h1 class="h4 vj-titulo-pagina mb-3">@Model.Conversacion.Asunto</h1>
+
+@if (TempData["Mensaje"] is string mensaje)
+{
+    <div class="alert alert-success" role="status">@mensaje</div>
+}
+@if (TempData["Error"] is string error)
+{
+    <div class="alert alert-danger" role="alert">@error</div>
+}
+
+<partial name="_HiloChat" model="Model" />
+
+@section Scripts {
+    <script src="~/js/chat.js" asp-append-version="true"></script>
+}

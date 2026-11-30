@@ -65,6 +65,10 @@ builder.Services.AddSignalR();
 builder.Services.AddSingleton<IEmisorNotificaciones, EmisorNotificacionesSignalR>();
 builder.Services.AddScoped<ServicioNotificaciones>();
 
+// HU-018: chat de consultas (usa el mismo hub de SignalR que las notificaciones)
+builder.Services.AddSingleton<IEmisorChat, EmisorChatSignalR>();
+builder.Services.AddScoped<ServicioChat>();
+
 builder.Services.ConfigureApplicationCookie(opciones =>
 {
     opciones.LoginPath = "/Cuenta/IniciarSesion";

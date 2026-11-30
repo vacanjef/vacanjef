@@ -219,6 +219,50 @@ namespace VacanJef.Infrastructure.Data.Migrations
                     b.ToTable("Camaras", (string)null);
                 });
 
+            modelBuilder.Entity("VacanJef.Core.Entities.Conversacion", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Asunto")
+                        .IsRequired()
+                        .HasMaxLength(120)
+                        .HasColumnType("nvarchar(120)");
+
+                    b.Property<DateTime?>("CerradaEn")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int?>("CerradaPorId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("ClienteId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("CreadaEn")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Estado")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("nvarchar(10)");
+
+                    b.Property<DateTime>("UltimoMensajeEn")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CerradaPorId");
+
+                    b.HasIndex("Estado", "UltimoMensajeEn");
+
+                    b.HasIndex("ClienteId", "Estado", "UltimoMensajeEn");
+
+                    b.ToTable("Conversaciones", (string)null);
+                });
+
             modelBuilder.Entity("VacanJef.Core.Entities.Mascota", b =>
                 {
                     b.Property<int>("Id")
@@ -272,6 +316,43 @@ namespace VacanJef.Infrastructure.Data.Migrations
 
                             t.HasCheckConstraint("CK_Mascotas_Peso", "[PesoKg] > 0");
                         });
+                });
+
+            modelBuilder.Entity("VacanJef.Core.Entities.MensajeChat", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("AutorId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("ConversacionId")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("DelPersonal")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTime>("EnviadoEn")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("LeidoEn")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Texto")
+                        .IsRequired()
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AutorId");
+
+                    b.HasIndex("ConversacionId", "EnviadoEn");
+
+                    b.ToTable("MensajesChat", (string)null);
                 });
 
             modelBuilder.Entity("VacanJef.Core.Entities.Notificacion", b =>
@@ -610,6 +691,22 @@ namespace VacanJef.Infrastructure.Data.Migrations
                     b.Navigation("Usuario");
                 });
 
+            modelBuilder.Entity("VacanJef.Core.Entities.Conversacion", b =>
+                {
+                    b.HasOne("VacanJef.Core.Entities.Usuario", null)
+                        .WithMany()
+                        .HasForeignKey("CerradaPorId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("VacanJef.Core.Entities.Usuario", "Cliente")
+                        .WithMany()
+                        .HasForeignKey("ClienteId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Cliente");
+                });
+
             modelBuilder.Entity("VacanJef.Core.Entities.Mascota", b =>
                 {
                     b.HasOne("VacanJef.Core.Entities.Usuario", "Dueno")
@@ -619,6 +716,25 @@ namespace VacanJef.Infrastructure.Data.Migrations
                         .IsRequired();
 
                     b.Navigation("Dueno");
+                });
+
+            modelBuilder.Entity("VacanJef.Core.Entities.MensajeChat", b =>
+                {
+                    b.HasOne("VacanJef.Core.Entities.Usuario", "Autor")
+                        .WithMany()
+                        .HasForeignKey("AutorId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("VacanJef.Core.Entities.Conversacion", "Conversacion")
+                        .WithMany("Mensajes")
+                        .HasForeignKey("ConversacionId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Autor");
+
+                    b.Navigation("Conversacion");
                 });
 
             modelBuilder.Entity("VacanJef.Core.Entities.Notificacion", b =>
@@ -698,6 +814,11 @@ namespace VacanJef.Infrastructure.Data.Migrations
             modelBuilder.Entity("VacanJef.Core.Entities.Camara", b =>
                 {
                     b.Navigation("Reservas");
+                });
+
+            modelBuilder.Entity("VacanJef.Core.Entities.Conversacion", b =>
+                {
+                    b.Navigation("Mensajes");
                 });
 
             modelBuilder.Entity("VacanJef.Core.Entities.Mascota", b =>
