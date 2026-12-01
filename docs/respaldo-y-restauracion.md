@@ -110,7 +110,30 @@ La contraseña es la de `VACANJEF_SA_PASSWORD` en `.env`. Si `/var/opt/mssql/bac
 - Azure SQL Database hace **respaldos automáticos** (completos, diferenciales y del registro de transacciones). No se pueden crear `.bak` con `BACKUP TO DISK`, por eso la herramienta rechaza las cadenas de Azure.
 - La recuperación se hace con **restauración a un punto en el tiempo** desde el portal: SQL database `VacanJefDB` → **Restaurar**, eligiendo la fecha y la hora. La restauración **siempre crea una base nueva**; después se cambia la cadena `VacanJef` del App Service para apuntar a ella.
 - La base `VacanJefDB` usa la oferta gratuita, y una base restaurada **no puede ser gratuita**: consume crédito de la suscripción. Por eso la restauración en Azure no se prueba por rutina; solo la decide y la hace Juan Camilo (dueño de la suscripción), y la base restaurada se borra al terminar.
-- Pendiente: definir el respaldo de las fotos de producción (`/home/data/fotos-mascotas` en el App Service).
+- **Fotos de producción:** el respaldo automático de Azure SQL **no incluye** las fotos de mascotas. Las fotos viven en `/home/data/fotos-mascotas` del App Service, que es lo único que se conserva entre reinicios y despliegues. El plan F1 no tiene copias de seguridad del App Service, así que las fotos se respaldan a mano con **Kudu**. El procedimiento se probó el 30/11/2026 con 1 foto (192 KB).
+
+### Respaldar las fotos de producción (Kudu)
+
+Lo hace un integrante con rol de Propietario en `rg-vacanjef`. El acceso es con la cuenta del portal (Entra), porque las credenciales básicas de SCM y FTP están desactivadas a propósito.
+
+1. En el portal de Azure, abrir el App Service `app-vacanjef-3169901` → **Herramientas avanzadas** → **Ir**. Se abre Kudu (`…scm.spaincentral-01.azurewebsites.net`).
+2. Opcional: revisar qué hay. En **SSH — Kudu**:
+   ```bash
+   ls -la /home/data/fotos-mascotas
+   du -sh /home/data/fotos-mascotas
+   find /home/data/fotos-mascotas -type f | wc -l
+   ```
+3. En la misma pestaña del navegador, para usar la sesión de Kudu, abrir esta dirección. Descarga un `.zip` con todas las fotos:
+   ```
+   https://app-vacanjef-3169901-gdc3aaa2afgjgcfj.scm.spaincentral-01.azurewebsites.net/api/zip/data/fotos-mascotas/
+   ```
+   La API ya parte de `/home`, así que la ruta empieza en `data/`. Con `home/data/...` responde "not found".
+4. Renombrar el archivo como `fotos-produccion_AAAAMMDD.zip` y guardarlo en `~/respaldos-vacanjef`. Son fotos de usuarios reales (Ley 1581): nunca van al repositorio, al chat del equipo ni a un correo.
+5. Frecuencia: antes de cada release y una vez por semana mientras haya usuarios reales (RPO ≤ 24 h si cambian a diario).
+
+**No abrir** en Kudu las secciones **Environment** ni **Settings & Variables**, porque muestran la cadena de conexión y las contraseñas. Tampoco tomar capturas de ellas.
+
+Para restaurar (no probado): subir el `.zip` a `/home/data` con el **File Manager** de Kudu y, en **SSH — Kudu**, ejecutar `unzip -o /home/data/<archivo>.zip -d /home/data/fotos-mascotas`. Luego borrar el `.zip` del servidor. Los nombres de archivo son códigos aleatorios (RN-008), así que al restaurar no se cruzan fotos entre mascotas.
 
 ## Objetivos
 
@@ -124,3 +147,4 @@ La contraseña es la de `VACANJEF_SA_PASSWORD` en `.env`. Si `/var/opt/mssql/bac
 | Fecha | Quién | Ambiente | Respaldo | Tamaño | Tiempo de la prueba | Resultado |
 | --- | --- | --- | --- | --- | --- | --- |
 | 26/11/2026 | Laura | Local | VacanJefDB_20261126_143825.bak | 5.9M | 49,5 s | OK: CHECKDB sin errores, 15 tablas, última migración HU009Notificaciones; sin fotos locales |
+| 30/11/2026 | Laura | Producción (fotos) | Descarga `.zip` por la API de Kudu | 192 KB (1 foto) | Menos de 1 min | Correcto: el `.zip` trae la foto. Restauración en Azure no probada |
