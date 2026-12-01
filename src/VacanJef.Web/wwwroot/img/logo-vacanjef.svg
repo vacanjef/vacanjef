@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="t">
   <title id="t">VacanJef</title>
-  <circle cx="32" cy="32" r="31" fill="#F2A541"/>
+  <circle cx="32" cy="32" r="31" fill="#EE9226"/>
   <g fill="#FFFFFF">
     <ellipse cx="32" cy="41" rx="12" ry="10"/>
     <ellipse cx="18" cy="27" rx="5" ry="6.5"/>

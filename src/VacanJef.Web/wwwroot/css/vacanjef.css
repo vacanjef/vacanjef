@@ -1315,3 +1315,34 @@ main#contenido::before {
   .vj-modulo-cuenta main#contenido .row.justify-content-center > [class*="col-"]::before,
   .vj-modulo-cuenta main#contenido .row.justify-content-center > [class*="col-"]::after { animation: none; }
 }
+
+/* =========================================================================
+   TT-016: ajustes de diseño (revisión de Laura)
+   ========================================================================= */
+
+/* Huella en la barra: se distingue mejor que el logo detallado a este tamaño */
+.vj-marca img { width: 2.25rem; height: 2.25rem; filter: drop-shadow(0 2px 6px rgba(0, 0, 0, .3)); }
+
+/* Fondo claro detrás del título de cada página y del saludo del inicio */
+main#contenido h1:not(#titulo-portada),
+.vj-encabezado-inicio {
+  background-color: rgba(255, 255, 255, .78);
+  backdrop-filter: blur(10px) saturate(1.2);
+  border-radius: .75rem;
+  box-shadow: 0 6px 18px rgba(10, 30, 50, .12);
+}
+.vj-encabezado-inicio {
+  display: inline-block;
+  padding: .75rem 1.25rem;
+}
+.vj-encabezado-inicio h1:not(#titulo-portada) {
+  background-color: transparent;
+  backdrop-filter: none;
+  box-shadow: none;
+}
+.vj-encabezado-inicio p { color: var(--vj-texto); }
+main#contenido .row.justify-content-center > [class*="col-"] h1:not(#titulo-portada) {
+  background-color: transparent;
+  backdrop-filter: none;
+  box-shadow: none;
+}
