@@ -1,53 +1,47 @@
 # Evidencias de pruebas: cobertura y restauración (TT-013)
 
-Registro para el Manual Técnico y el Plan de Pruebas. Los datos se midieron sobre `dev` el 27/11/2026, con la versión 0.4.0 más lo unido después.
+Registro para el Manual Técnico y el Plan de Pruebas. La cobertura se volvió a medir el 30/11/2026 sobre `dev` (versión 0.4.1), después de corregir la configuración de coverlet.
 
 ## Resultado de las pruebas automatizadas
 
 | Dato | Valor |
 | --- | --- |
-| Fecha | 27/11/2026, 11:38 |
+| Fecha | 30/11/2026 - 9:11:18 p. m. |
 | Quién | Laura Vanessa Henao López |
 | Comando | `bash herramientas/cobertura/medir-cobertura.sh` |
-| Pruebas | **268 en total, 268 correctas, 0 con errores, 0 omitidas** (10,1 s) |
+| Pruebas | **290 en total, 290 correctas, 0 con errores, 0 omitidas** |
 | Tipos | Unitarias (servicios, seguridad, navegación, datos) y de integración por HTTP de la aplicación completa (TT-012) |
 
 ## Cobertura de código (coverlet + ReportGenerator)
 
 | Métrica | Valor |
 | --- | --- |
-| **Líneas** | **79,6 %** (660 de 829 líneas medibles) |
-| **Ramas** | **57,9 %** (127 de 219) |
-| **Métodos** | **74,6 %** (141 de 189) |
-| Métodos cubiertos por completo | 70,8 % (134 de 189) |
+| **Líneas** | **72,8 %** (1781 de 2444 líneas medibles) |
+| **Ramas** | **55,2 % (437 de 791)** |
+| **Métodos** | **71,6 % (205 de 286)** |
+| Métodos cubiertos por completo | 57,6 % (165 de 286) |
 
 | Proyecto | Líneas |
 | --- | --- |
 | VacanJef.Infrastructure | 91,1 % |
-| VacanJef.Web | 77,3 % |
+| VacanJef.Web | 71,8 % |
 | VacanJef.Core | Sin líneas medibles: solo tiene entidades con propiedades automáticas, que no se cuentan (`SkipAutoProps`) |
 
-Configuración en `coverlet.runsettings`: se excluyen las migraciones, el código generado (vistas Razor compiladas) y el propio proyecto de pruebas.
+Configuración en `coverlet.runsettings`: se excluyen las migraciones, el código de los generadores (`GeneratedCodeAttribute`, por ejemplo las vistas Razor compiladas) y el propio proyecto de pruebas.
+
+### Corrección del 30/11: el código async no se medía
+
+- **La medición anterior (27/11: 79,6 % de líneas, 57,9 % de ramas, 74,6 % de métodos) no era válida.** `coverlet.runsettings` excluía `CompilerGeneratedAttribute`, y C# marca así la máquina de estados de cada método `async` y las clases de las lambdas.
+- Por eso coverlet ignoraba el cuerpo de todos los métodos `async`, donde está casi toda la lógica: reservas, estadías, notificaciones, observaciones.
+- Solo contaba 829 líneas medibles; ahora cuenta 2444.
+- Así se detectó: `ServicioGestionReservas` salía con 0 % aunque sus 13 pruebas pasaban. En el reporte solo aparecía su método no asíncrono (`ObtenerAsync`); `ListarAsync`, `CancelarAsync` y `OcupacionAsync` no figuraban.
+- Corrección: se quitó `CompilerGeneratedAttribute` de `ExcludeByAttribute`. Con eso `ServicioGestionReservas` pasó de 0 % a 90,1 %.
 
 ### Lectura de los resultados
 
-- **Lo que más importa está cubierto.** Las reglas de negocio están en los servicios, y casi todos tienen entre el 97 % y el 100 %:
-  - reservas;
-  - estadías;
-  - observaciones;
-  - historial;
-  - notificaciones;
-  - usuarios;
-  - contraseñas;
-  - cámaras;
-  - auditoría.
-- La seguridad también tiene entre el 70 % y el 100 %: cabeceras, Identity, proxy, política de datos y filtro de cambio de contraseña.
-- **Controladores con 0 %:**
-  - Auditoria, Camaras, Contrasena, DatosPersonales, Historial, Observaciones y Usuarios.
-  - Sus pruebas verifican directamente el servicio, que es donde está la lógica.
-  - TT-012 cubre por HTTP la autorización de esas rutas (redirección sin sesión y acceso denegado por rol), pero solo llega al filtro de autorización, no a la acción.
-- **Anomalía de la medición:** `ServicioGestionReservas` y `GestionReservasController` (HU-006) aparecen con 0 %, pero sus 13 pruebas (`GestionReservasTests`) sí se ejecutan y pasan: así lo confirma `dotnet test --filter "FullyQualifiedName~GestionReservas"` (13 correctas, 27/11). Es un problema del registro de coverlet, no falta de pruebas. Por eso la cobertura real de VacanJef.Web es mayor que el 77,3 % reportado. Queda para investigar.
-- **Ramas (57,9 %):** las ramas sin cubrir son sobre todo mensajes de error de formularios y validaciones de presentación.
+- **Lo que más importa está cubierto.** Los servicios con las reglas de negocio están entre el 90 % y el 100 %: reservas, gestión de reservas, estadías, observaciones, historial, notificaciones, usuarios, contraseñas, cámaras, auditoría e inicio.
+- **Controladores con poca o ninguna cobertura** (Auditoria, Contrasena, DatosPersonales, Historial, Observaciones, Usuarios, entre otros): sus pruebas verifican directamente el servicio. TT-012 cubre por HTTP la autorización de esas rutas, pero no el cuerpo de cada acción.
+- **Ramas (55,2 % (437 de 791)):** las ramas sin cubrir son sobre todo mensajes de error de formularios y validaciones de presentación.
 
 ### Cómo reproducir
 1. `dotnet tool install --global dotnet-reportgenerator-globaltool` (una sola vez).
