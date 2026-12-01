@@ -2,6 +2,14 @@
 
 Todas las versiones de VacanJef. Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y [versionado semántico](https://semver.org/lang/es/).
 
+## [0.5.1] - 2026-12-01 · Ajustes de diseño
+
+Versión de corrección sobre el MVP. Lleva a producción los ajustes de diseño de la revisión de la interfaz, que quedaron en dev después de cortar la v0.5.0. No cambia la base de datos.
+
+### Cambiado
+
+- **TT-016** Ajustes de diseño de la revisión: la portada muestra un chip de ejemplo en lugar del "En vivo" con reloj sobre una foto fija, los títulos del panel de inicio tienen mejor contraste y la barra usa una huella como logo (PR #91).
+
 ## [0.5.0] - 2026-12-01 · MVP completo: monitoreo en vivo
 
 Quinta versión y MVP completo (Hito 4). El dueño puede ver a su mascota en tiempo real durante la estadía, con acceso temporal y auditado, y con la última foto como respaldo si la cámara no está disponible.
@@ -142,6 +150,7 @@ Primera versión entregable. Incluye el acceso de dueños, el registro de mascot
 
 HU-005 reservas, HU-014, HU-006, HU-008 observaciones, HU-013, HU-009 notificaciones, HU-007 monitoreo en vivo y el despliegue en la nube (TT-003).
 
+[0.5.1]: https://github.com/vacanjef/vacanjef/releases/tag/v0.5.1
 [0.5.0]: https://github.com/vacanjef/vacanjef/releases/tag/v0.5.0
 [0.4.1]: https://github.com/vacanjef/vacanjef/releases/tag/v0.4.1
 [0.4.0]: https://github.com/vacanjef/vacanjef/releases/tag/v0.4.0
