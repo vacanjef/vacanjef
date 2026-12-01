@@ -2,6 +2,27 @@
 
 Todas las versiones de VacanJef. Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y [versionado semántico](https://semver.org/lang/es/).
 
+## [0.5.0] - 2026-12-01 · MVP completo: monitoreo en vivo
+
+Quinta versión y MVP completo (Hito 4). El dueño puede ver a su mascota en tiempo real durante la estadía, con acceso temporal y auditado, y con la última foto como respaldo si la cámara no está disponible.
+
+### Agregado
+
+- **HU-007** Monitoreo en vivo en `/Monitoreo`: el dueño ve la cámara asignada a la estadía activa de su mascota por WebRTC, a través de MediaMTX. El acceso usa un token temporal de 5 minutos ligado a la reserva y al usuario (RN-004), la dirección de la cámara nunca llega al navegador, cada acceso queda en Auditoría como `AccesoCamara` (permitido o denegado) y, si no hay video, se muestra la última foto de la mascota (CA-HU-007-02). Guía en `docs/monitoreo-en-vivo.md` (PR #74).
+
+### Otros cambios unidos a dev
+
+- docs/TT-011-fotos-produccion (PR #89).
+- fix/cobertura-async (PR #88).
+
+### Base de datos
+
+- Sin migraciones nuevas.
+
+### Evidencia
+
+- Prueba local con webcam USB, FFmpeg y MediaMTX el 01/12/2026: video en vivo (inicio en 0,6 s), respaldo con la última foto, acceso denegado a otro dueño y registros en Auditoría (comentario del PR #74).
+
 ## [0.4.1] - 2026-11-29 · Diseño con la identidad del Club Canino VacanJef
 
 Versión de presentación. Renueva la interfaz con los colores y el logo del Club Canino VacanJef, agrega un panel de inicio para cada rol y deja la documentación de cierre en el repositorio. No cambia la base de datos.
@@ -121,6 +142,7 @@ Primera versión entregable. Incluye el acceso de dueños, el registro de mascot
 
 HU-005 reservas, HU-014, HU-006, HU-008 observaciones, HU-013, HU-009 notificaciones, HU-007 monitoreo en vivo y el despliegue en la nube (TT-003).
 
+[0.5.0]: https://github.com/vacanjef/vacanjef/releases/tag/v0.5.0
 [0.4.1]: https://github.com/vacanjef/vacanjef/releases/tag/v0.4.1
 [0.4.0]: https://github.com/vacanjef/vacanjef/releases/tag/v0.4.0
 [0.3.0]: https://github.com/vacanjef/vacanjef/releases/tag/v0.3.0
