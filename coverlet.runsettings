@@ -7,7 +7,7 @@
         <Configuration>
           <Format>cobertura</Format>
           <ExcludeByFile>**/Migrations/*.cs</ExcludeByFile>
-          <ExcludeByAttribute>GeneratedCodeAttribute,CompilerGeneratedAttribute,ExcludeFromCodeCoverageAttribute</ExcludeByAttribute>
+          <ExcludeByAttribute>GeneratedCodeAttribute,ExcludeFromCodeCoverageAttribute</ExcludeByAttribute>
           <Exclude>[VacanJef.Tests]*,[VacanJef.Web]AspNetCoreGeneratedDocument.*</Exclude>
           <SkipAutoProps>true</SkipAutoProps>
         </Configuration>
