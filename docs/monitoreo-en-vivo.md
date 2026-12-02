@@ -36,7 +36,10 @@ La dirección de la cámara (`UrlStream`) **nunca llega al navegador**: VacanJef
 
 | Clave | Por defecto | Para qué |
 | --- | --- | --- |
-| `Monitoreo__MediaMtxWebRtc` | `http://localhost:8889` | Dirección del servidor WebRTC de MediaMTX, vista **desde el servidor de VacanJef** |
+| `Monitoreo__MediaMtxWebRtc` | `http://localhost:8889` | Dirección del servidor WebRTC de MediaMTX, vista **desde el servidor de VacanJef**. En producción, la dirección del túnel (sección 7) |
+| `Monitoreo__MediaMtxUsuario` | (vacío) | Usuario de lectura de MediaMTX (TT-018). Si está vacío, no se envían credenciales |
+| `Monitoreo__MediaMtxClave` | (vacío) | Clave de ese usuario. **Secreto:** solo en la configuración del App Service o en variables locales, nunca en el repositorio |
+| `Monitoreo__IceServers` | `[]` | Servidores STUN/TURN en JSON para el navegador (TT-018), por ejemplo `[{"urls":"turn:global.relay.metered.ca:80","username":"…","credential":"…"}]` |
 
 ## 3. Preparar la demostración (PC con la webcam)
 
@@ -80,7 +83,7 @@ Después hay que reiniciar MediaMTX. Revisar el formato en el `mediamtx.yml` de 
 
 ## 5. Limitaciones conocidas
 
-- **En Azure no hay cámara:** el App Service no alcanza el MediaMTX del PC. La página muestra el respaldo (mensaje y foto). El video en vivo se demuestra con VacanJef corriendo en el PC de la cámara.
+- **En Azure** el video necesita el túnel y el servidor TURN de la sección 7, y el PC de la cámara encendido y con internet. Si alguno falla, la página muestra el respaldo (mensaje y foto).
 - La "última fotografía" es la foto de la mascota (HU-004). Tomar fotos periódicas desde la cámara queda para V1.1.
 - La lista de estadías no se actualiza sola; hay que recargar.
 
@@ -92,3 +95,34 @@ Después hay que reiniciar MediaMTX. Revisar el formato en el `mediamtx.yml` de 
 - token temporal (válido, de otro usuario y alterado);
 - extracción de la ruta de MediaMTX;
 - reenvío de la oferta a MediaMTX con un servidor simulado.
+- credenciales de lectura de MediaMTX (Basic) y servidores STUN/TURN (TT-018).
+
+## 7. Video en producción (TT-018)
+
+En producción, VacanJef corre en Azure y MediaMTX en el PC de la guardería, detrás de su router. Para que el video llegue:
+
+```
+                 ┌─────────── túnel HTTPS (ngrok) ───────────┐
+VacanJef (Azure) ──WHEP con usuario y clave──► MediaMTX (PC de la guardería)
+                                                    │  ▲
+Navegador del dueño ◄══ video por el servidor TURN ═╝  │ webcam (runOnDemand)
+```
+
+1. **Túnel HTTPS:** el PC abre una conexión de salida a ngrok, que publica `https://<dominio>.ngrok-free.app` hacia `localhost:8889`. Azure negocia por ahí; el router no necesita puertos abiertos. Por el túnel solo pasa la negociación (SDP), no el video.
+2. **Credenciales de lectura:** MediaMTX deja publicar solo desde el propio PC (FFmpeg) y exige usuario y clave para leer. VacanJef las envía en la negociación (`Monitoreo__MediaMtxUsuario` y `Monitoreo__MediaMtxClave`). Sin ellas, cualquiera con la dirección del túnel podría ver la cámara.
+3. **Servidor TURN:** MediaMTX y el navegador se encuentran en un servidor TURN (por ejemplo, metered.ca) para que el video cruce los routers. MediaMTX lo usa con `webrtcICEServers2` y el navegador con `Monitoreo__IceServers`.
+
+**Configuración en el App Service** (Variables de entorno, nunca en el repositorio):
+
+| Variable | Valor |
+| --- | --- |
+| `Monitoreo__MediaMtxWebRtc` | `https://<dominio>.ngrok-free.app` |
+| `Monitoreo__MediaMtxUsuario` | `vacanjef` |
+| `Monitoreo__MediaMtxClave` | La clave generada en el PC de la cámara |
+| `Monitoreo__IceServers` | El JSON de servidores STUN/TURN |
+
+**En el PC de la cámara**, el script local `configurar-camara-produccion.ps1` (fuera del repositorio) escribe `mediamtx-vacanjef.yml` con las credenciales y el TURN, deja ngrok y MediaMTX arrancando al iniciar sesión y genera los valores para Azure.
+
+**Requisitos:** el PC encendido, con la webcam conectada e internet (1 a 2 Mbps de subida para 640×480). Los planes gratuitos de ngrok y del TURN tienen límites mensuales de datos, suficientes para demostraciones.
+
+**Seguridad:** el acceso sigue pasando por VacanJef (estadía activa, token de 5 minutos y auditoría). Las credenciales del TURN llegan solo a la página de video de un usuario autorizado; para operación real se recomiendan credenciales TURN temporales.

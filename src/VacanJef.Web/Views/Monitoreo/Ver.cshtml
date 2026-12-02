@@ -12,7 +12,7 @@
     <div class="col-lg-9">
         @if (Model.UrlSenal is string urlSenal)
         {
-            <div id="monitoreo" data-senal="@urlSenal">
+            <div id="monitoreo" data-senal="@urlSenal" data-ice="@Model.IceServers">
                 <video id="video-en-vivo" class="w-100 rounded border bg-dark" autoplay muted playsinline controls
                        aria-label="Video en vivo de @Model.Mascota"></video>
                 <p id="estado-monitoreo" class="small vj-texto-suave mt-2" role="status">Conectando con la cámara…</p>
