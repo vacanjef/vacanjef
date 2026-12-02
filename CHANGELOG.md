@@ -2,6 +2,26 @@
 
 Todas las versiones de VacanJef. Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y [versionado semántico](https://semver.org/lang/es/).
 
+## [0.5.1] - 2026-12-02 · Video en vivo en producción
+
+Versión de mantenimiento que lleva el monitoreo en vivo (HU-007) a Azure. La cámara sigue en el PC de la guardería; la señalización llega por un túnel con dominio fijo y el video pasa por un servidor TURN, de modo que el dueño puede ver a su mascota desde cualquier red.
+
+### Agregado
+
+- **TT-018** Video en vivo en producción: `ClienteMediaMtx` admite usuario y clave de lectura de MediaMTX (autenticación Basic) y la cabecera del túnel; nuevo `ServidoresIce` lee y valida `Monitoreo:IceServers` y la vista los entrega a `monitoreo.js`, que los usa en la conexión WebRTC. Tiempos de espera ampliados para conexiones por TURN. Ninguna credencial queda en el código: se configuran en el App Service. Guía en la sección 7 de `docs/monitoreo-en-vivo.md`.
+
+### Otros cambios unidos a dev
+
+- feature/TT-016-ajustes-diseno (PR #91).
+
+### Base de datos
+
+- Sin migraciones nuevas.
+
+### Evidencia
+
+- Prueba en producción desde un celular con datos móviles: se registra en el issue de TT-018 después del despliegue.
+
 ## [0.5.0] - 2026-12-01 · MVP completo: monitoreo en vivo
 
 Quinta versión y MVP completo (Hito 4). El dueño puede ver a su mascota en tiempo real durante la estadía, con acceso temporal y auditado, y con la última foto como respaldo si la cámara no está disponible.
@@ -142,6 +162,7 @@ Primera versión entregable. Incluye el acceso de dueños, el registro de mascot
 
 HU-005 reservas, HU-014, HU-006, HU-008 observaciones, HU-013, HU-009 notificaciones, HU-007 monitoreo en vivo y el despliegue en la nube (TT-003).
 
+[0.5.1]: https://github.com/vacanjef/vacanjef/releases/tag/v0.5.1
 [0.5.0]: https://github.com/vacanjef/vacanjef/releases/tag/v0.5.0
 [0.4.1]: https://github.com/vacanjef/vacanjef/releases/tag/v0.4.1
 [0.4.0]: https://github.com/vacanjef/vacanjef/releases/tag/v0.4.0
