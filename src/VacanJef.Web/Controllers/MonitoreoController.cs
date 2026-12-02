@@ -65,6 +65,7 @@ public class MonitoreoController(
                 ? null
                 : $"/Monitoreo/Senal?token={Uri.EscapeDataString(Tokens.Crear(id, usuarioId))}",
             MostrarFoto = !EsPersonal && autorizacion.TieneFoto,
+            IceServers = autorizacion.Ruta is null ? ServidoresIce.Ninguno : ServidoresIce.Desde(configuracion),
         });
     }
 
@@ -98,7 +99,7 @@ public class MonitoreoController(
         if (!oferta.StartsWith("v=0", StringComparison.Ordinal) || oferta.Length > TamanoMaximoOferta)
             return BadRequest();
 
-        var cliente = new ClienteMediaMtx(ClienteMediaMtx.UrlDesde(configuracion));
+        var cliente = ClienteMediaMtx.Desde(configuracion);
         var respuesta = await cliente.NegociarAsync(autorizacion.Ruta, oferta, HttpContext.RequestAborted);
 
         if (respuesta is null)
