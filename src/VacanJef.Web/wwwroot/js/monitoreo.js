@@ -2,6 +2,7 @@
 // El navegador arma la oferta, la envía a VacanJef (/Monitoreo/Senal con el token temporal) y VacanJef
 // la reenvía a MediaMTX. El video llega directo de MediaMTX. Si no hay transmisión, se muestra el respaldo
 // (mensaje y última fotografía, CA-HU-007-02). Sin scripts en línea, por la CSP 'self'.
+// TT-018: en producción la página trae servidores STUN/TURN (data-ice) para que el video cruce los routers.
 (() => {
     'use strict';
 
@@ -12,10 +13,19 @@
     const estado = document.getElementById('estado-monitoreo');
     const respaldo = document.getElementById('respaldo-monitoreo');
     const urlSenal = contenedor.dataset.senal;
-    const tiempoMaximoMs = 10000;
+    const tiempoMaximoMs = 15000;
 
     let conectado = false;
     let conexion = null;
+
+    function servidoresIce() {
+        try {
+            const lista = JSON.parse(contenedor.dataset.ice || '[]');
+            return Array.isArray(lista) ? lista : [];
+        } catch {
+            return [];
+        }
+    }
 
     function mostrarRespaldo(mensaje) {
         if (conectado) return;
@@ -28,7 +38,7 @@
     function esperarCandidatos(pc) {
         if (pc.iceGatheringState === 'complete') return Promise.resolve();
         return new Promise((resolver) => {
-            const limite = setTimeout(resolver, 2000);
+            const limite = setTimeout(resolver, 3000);
             pc.addEventListener('icegatheringstatechange', () => {
                 if (pc.iceGatheringState === 'complete') {
                     clearTimeout(limite);
@@ -40,7 +50,7 @@
 
     async function iniciar() {
         const inicio = performance.now();
-        conexion = new RTCPeerConnection();
+        conexion = new RTCPeerConnection({ iceServers: servidoresIce() });
         conexion.addTransceiver('video', { direction: 'recvonly' });
 
         conexion.addEventListener('track', (evento) => {

@@ -248,6 +248,92 @@ public class MonitoreoTests
     }
 
     [Fact]
+    public async Task ClienteMediaMtx_ConUsuarioYClave_EnviaAutorizacionBasic()
+    {
+        // TT-018: en producción MediaMTX exige credenciales de lectura
+        var manejador = new ManejadorFalso(HttpStatusCode.Created, "v=0\r\nrespuesta");
+        var cliente = new ClienteMediaMtx("https://camaras.ejemplo.com", "vacanjef", "clave-de-prueba", new HttpClient(manejador));
+
+        await cliente.NegociarAsync("camara1", "v=0\r\noferta");
+
+        var esperado = Convert.ToBase64String(System.Text.Encoding.UTF8.GetBytes("vacanjef:clave-de-prueba"));
+        Assert.Equal($"Basic {esperado}", manejador.Autorizacion);
+        Assert.Equal("https://camaras.ejemplo.com/camara1/whep", manejador.Url);
+    }
+
+    [Fact]
+    public async Task ClienteMediaMtx_SinCredenciales_NoEnviaAutorizacion()
+    {
+        var manejador = new ManejadorFalso(HttpStatusCode.Created, "v=0\r\nrespuesta");
+        var cliente = new ClienteMediaMtx("http://localhost:8889", new HttpClient(manejador));
+
+        await cliente.NegociarAsync("camara1", "v=0\r\noferta");
+
+        Assert.Null(manejador.Autorizacion);
+    }
+
+    [Fact]
+    public void ClienteMediaMtx_DesdeConfiguracion_UsaUrlYCredenciales()
+    {
+        var configuracion = new ConfigurationBuilder().AddInMemoryCollection(new Dictionary<string, string?>
+        {
+            [ClienteMediaMtx.SeccionConfiguracion] = "https://camaras.ejemplo.com/",
+            [ClienteMediaMtx.SeccionUsuario] = "vacanjef",
+            [ClienteMediaMtx.SeccionClave] = "clave-de-prueba",
+        }).Build();
+
+        Assert.Equal("https://camaras.ejemplo.com", ClienteMediaMtx.UrlDesde(configuracion));
+        Assert.NotNull(ClienteMediaMtx.Desde(configuracion));
+    }
+
+    // ---------- Servidores STUN/TURN (TT-018) ----------
+
+    [Fact]
+    public void ServidoresIce_JsonValido_SeEntregaIgual()
+    {
+        const string json = "[{\"urls\":\"stun:stun.ejemplo.com:80\"},{\"urls\":\"turn:turn.ejemplo.com:80\",\"username\":\"u\",\"credential\":\"c\"}]";
+
+        Assert.Equal(json, ServidoresIce.Normalizar(json));
+    }
+
+    [Theory]
+    [InlineData(null)]
+    [InlineData("")]
+    [InlineData("no es json")]
+    [InlineData("{\"urls\":\"stun:stun.ejemplo.com\"}")]        // objeto en lugar de lista
+    [InlineData("[{\"username\":\"sin-urls\"}]")]                // servidor sin urls
+    public void ServidoresIce_ValorInvalido_DevuelveListaVacia(string? valor)
+    {
+        Assert.Equal(ServidoresIce.Ninguno, ServidoresIce.Normalizar(valor));
+    }
+
+    [Fact]
+    public async Task Ver_ConServidoresIce_LosEntregaALaPagina()
+    {
+        using var contexto = await ContextoAsync();
+        var id = await ReservaAsync(contexto, Toby, Ana, EstadoReserva.Activa, Patio);
+        var configuracion = new ConfigurationBuilder().AddInMemoryCollection(new Dictionary<string, string?>
+        {
+            [ServidoresIce.Seccion] = "[{\"urls\":\"turn:turn.ejemplo.com:80\",\"username\":\"u\",\"credential\":\"c\"}]",
+        }).Build();
+
+        var vista = Assert.IsType<ViewResult>(await Controlador(contexto, Ana, Roles.Dueno, configuracion).Ver(id));
+
+        Assert.Contains("turn:turn.ejemplo.com:80", Assert.IsType<MonitoreoVerViewModel>(vista.Model).IceServers);
+    }
+
+    [Fact]
+    public async Task Ver_SinConfiguracionIce_EntregaListaVacia()
+    {
+        using var contexto = await ContextoAsync();
+        var id = await ReservaAsync(contexto, Toby, Ana, EstadoReserva.Activa, Patio);
+
+        var vista = Assert.IsType<ViewResult>(await Controlador(contexto, Ana, Roles.Dueno).Ver(id));
+
+        Assert.Equal(ServidoresIce.Ninguno, Assert.IsType<MonitoreoVerViewModel>(vista.Model).IceServers);
+    }
+
+    [Fact]
     public async Task ClienteMediaMtx_ServidorApagado_DevuelveNull()
     {
         var cliente = new ClienteMediaMtx("http://localhost:8889", new HttpClient(new ManejadorQueFalla()));
@@ -297,7 +383,8 @@ public class MonitoreoTests
         return reserva.Id;
     }
 
-    private static MonitoreoController Controlador(VacanJefDbContext contexto, int usuarioId, string rol)
+    private static MonitoreoController Controlador(
+        VacanJefDbContext contexto, int usuarioId, string rol, IConfiguration? configuracion = null)
     {
         var http = new DefaultHttpContext
         {
@@ -310,7 +397,7 @@ public class MonitoreoTests
 
         return new MonitoreoController(
             contexto,
-            new ConfigurationBuilder().Build(),
+            configuracion ?? new ConfigurationBuilder().Build(),
             new EphemeralDataProtectionProvider(),
             NullLogger<MonitoreoController>.Instance)
         {
@@ -322,11 +409,13 @@ public class MonitoreoTests
     {
         public string? Url { get; private set; }
         public string? TipoContenido { get; private set; }
+        public string? Autorizacion { get; private set; }
 
         protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage solicitud, CancellationToken cancelacion)
         {
             Url = solicitud.RequestUri?.ToString();
             TipoContenido = solicitud.Content?.Headers.ContentType?.MediaType;
+            Autorizacion = solicitud.Headers.Authorization?.ToString();
             return Task.FromResult(new HttpResponseMessage(estado) { Content = new StringContent(cuerpo) });
         }
     }

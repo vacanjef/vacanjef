@@ -12,4 +12,7 @@ public class MonitoreoVerViewModel
 
     // La foto de respaldo solo se muestra al dueño (MascotasController.Foto la entrega solo a él)
     public bool MostrarFoto { get; init; }
+
+    // TT-018: servidores STUN/TURN en JSON para RTCPeerConnection ("[]" en la red local)
+    public string IceServers { get; init; } = "[]";
 }
